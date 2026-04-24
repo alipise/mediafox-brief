@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Brief Creativo — MediaFox</title>
+<meta name="description" content="Sistema de solicitudes creativas MediaFox — Where Media Meets Impact">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FwYV8yIiBkYXRhLW5hbWU9IkNhcGEgMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmlld0JveD0iMCAwIDMxMC42NyAxMTMuOCI+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgIC">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── MEDIAFOX BRIEF CREATIVO — style.css ── */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --o:#F7941D;--o2:#e0850f;--o3:rgba(247,148,29,.07);--o4:rgba(247,148,29,.14);
+  --bg:#080808;--bg2:#0e0e0e;--bg3:#161616;--bg4:#1e1e1e;--bg5:#282828;
+  --t1:#f2f2f2;--t2:#b0b0b0;--t3:#6a6a6a;--t4:#3a3a3a;
+  --brd:rgba(255,255,255,.08);--brd2:rgba(255,255,255,.04);
+  --succ:#22c55e;--warn:#f59e0b;--danger:#ef4444;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t1);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+
+/* ── PRINT ── */
+@media print{
+  body{background:#fff;color:#111}
+  .no-print{display:none!important}
+  .brief-container{border:none!important}
+  .section{border-color:#e5e5e5!important}
+  .section-header{background:#f9f9f9!important;color:#111!important}
+  .section-number{color:#F7941D!important}
+  .field-value input,.field-value select,.field-value textarea,
+  .cg-value input,.cg-value select{border-color:#ddd!important;background:#fff!important;color:#111!important}
+  .section-body{display:block!important}
+  .logo-img{filter:invert(1)}
+}
+
+/* ── LAYOUT ── */
+.page-wrapper{max-width:920px;margin:0 auto;padding:36px 24px 72px}
+
+/* ── HEADER ── */
+.brief-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:32px;padding-bottom:28px;border-bottom:1px solid var(--brd)
+}
+.brand-block{display:flex;flex-direction:column;gap:6px}
+.logo-img{height:48px;width:auto;display:block}
+.brand-sub{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--t3)}
+.brief-title-block{text-align:right}
+.brief-title-block h2{
+  font-family:'Bebas Neue',sans-serif;font-size:34px;
+  letter-spacing:2px;line-height:1;color:var(--t1)
+}
+.brief-title-block h2 span{color:var(--o)}
+.brief-sub-label{font-size:10px;color:var(--t3);margin-top:3px;letter-spacing:.5px}
+.brief-id-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--o4);color:var(--o);
+  font-size:11px;font-weight:600;padding:4px 12px;
+  border-radius:20px;margin-top:6px;letter-spacing:.5px;
+  border:1px solid rgba(247,148,29,.25)
+}
+
+/* ── ACTIONS BAR ── */
+.actions-bar{
+  display:flex;gap:8px;margin-bottom:22px;
+  flex-wrap:wrap;align-items:center
+}
+.progress-bar{flex:1;height:4px;background:var(--bg4);border-radius:2px;min-width:80px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--o),#f0b060);border-radius:2px;transition:width .4s ease;width:0%}
+.progress-label{font-size:10px;color:var(--t3);white-space:nowrap}
+
+/* ── BUTTONS ── */
+.btn{
+  padding:8px 18px;border-radius:7px;border:none;cursor:pointer;
+  font-size:12px;font-weight:500;font-family:'Inter',sans-serif;
+  transition:all .15s;display:inline-flex;align-items:center;gap:6px;white-space:nowrap
+}
+.btn svg{width:14px;height:14px;flex-shrink:0}
+.btn-o{background:var(--o);color:#fff}
+.btn-o:hover{background:var(--o2);transform:translateY(-1px)}
+.btn-g{background:var(--bg4);color:var(--t2);border:1px solid var(--brd)}
+.btn-g:hover{background:var(--bg5);color:var(--t1)}
+.btn-send{padding:13px 44px;font-size:14px;font-weight:600;letter-spacing:.3px}
+
+/* ── BRIEF CONTAINER ── */
+.brief-container{
+  background:var(--bg2);border:1px solid var(--brd);
+  border-radius:12px;overflow:hidden
+}
+
+/* ── SECTIONS ── */
+.section{border-bottom:1px solid var(--brd)}
+.section:last-child{border-bottom:none}
+.section-header{
+  display:flex;align-items:center;gap:12px;
+  padding:15px 24px;cursor:pointer;user-select:none;transition:background .15s
+}
+.section-header:hover{background:rgba(255,255,255,.02)}
+.section-number{
+  font-family:'Bebas Neue',sans-serif;font-size:20px;
+  color:var(--o);min-width:30px;line-height:1
+}
+.section-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:15px;letter-spacing:1.5px;flex:1
+}
+.section-optional{
+  font-size:9px;color:var(--t3);
+  font-family:'Inter',sans-serif;font-weight:400;
+  letter-spacing:0;margin-left:6px
+}
+.section-check{
+  width:18px;height:18px;border-radius:50%;
+  border:1.5px solid var(--t4);display:flex;
+  align-items:center;justify-content:center;
+  flex-shrink:0;transition:all .2s
+}
+.section-check.done{background:rgba(34,197,94,.12);border-color:var(--succ)}
+.section-check.done::after{content:'✓';font-size:10px;color:var(--succ)}
+.section-arrow{color:var(--t3);transition:transform .2s;font-size:16px;margin-left:4px}
+.section.open .section-arrow{transform:rotate(180deg)}
+.section-body{padding:0 24px 20px;display:none}
+.section.open .section-body{display:block}
+
+/* ── FIELDS ── */
+.field-group{margin-bottom:15px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field-label{
+  display:block;font-size:10px;font-weight:600;
+  color:var(--o);margin-bottom:4px;letter-spacing:.6px;text-transform:uppercase
+}
+.field-helper{font-size:10px;color:var(--t3);margin-bottom:5px;line-height:1.55;font-style:italic}
+.req{color:var(--danger);margin-left:1px}
+.field-value input,
+.field-value select,
+.field-value textarea{
+  width:100%;padding:9px 13px;border-radius:7px;
+  border:1px solid var(--brd);background:var(--bg3);
+  color:var(--t1);font-size:13px;font-family:'Inter',sans-serif;
+  outline:none;transition:border .15s,box-shadow .15s;line-height:1.6
+}
+.field-value input:focus,
+.field-value select:focus,
+.field-value textarea:focus{
+  border-color:var(--o);
+  box-shadow:0 0 0 3px rgba(247,148,29,.08)
+}
+.field-value textarea{min-height:76px;resize:vertical}
+.field-value textarea.sm{min-height:52px}
+.field-value textarea.lg{min-height:110px}
+select{
+  cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' fill='%23666' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center
+}
+.field-divider{height:1px;background:var(--brd);margin:16px 0}
+
+/* ── CLIENT GRID ── */
+.client-grid{
+  display:grid;grid-template-columns:150px 1fr;
+  border:1px solid var(--brd);border-radius:8px;overflow:hidden
+}
+.cg-label{
+  padding:9px 14px;background:var(--bg4);
+  font-size:10px;font-weight:600;color:var(--o);
+  letter-spacing:.4px;text-transform:uppercase;
+  border-bottom:1px solid var(--brd);display:flex;align-items:center
+}
+.cg-value{padding:3px 6px;border-bottom:1px solid var(--brd);display:flex;align-items:center}
+.cg-value input,
+.cg-value select{
+  border:none!important;background:transparent!important;
+  box-shadow:none!important;color:var(--t1);
+  font-size:13px;font-family:'Inter',sans-serif;
+  width:100%;padding:6px 8px;outline:none
+}
+.client-grid .cg-label:last-of-type,
+.client-grid .cg-value:last-of-type{border-bottom:none}
+
+/* ── URGENCY ── */
+.urgency-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.urg-option{
+  border:1.5px solid var(--brd);border-radius:8px;
+  padding:10px 8px;cursor:pointer;text-align:center;
+  transition:all .15s;user-select:none
+}
+.urg-option:hover{border-color:var(--t3);background:var(--bg3)}
+.urg-option .urg-icon{font-size:20px;margin-bottom:4px}
+.urg-option .urg-label{font-size:11px;font-weight:600;color:var(--t2)}
+.urg-option .urg-desc{font-size:9px;color:var(--t3);margin-top:2px}
+.urg-option[data-val="critica"].selected{border-color:var(--danger);background:rgba(239,68,68,.08)}
+.urg-option[data-val="critica"].selected .urg-label{color:var(--danger)}
+.urg-option[data-val="alta"].selected{border-color:var(--warn);background:rgba(245,158,11,.08)}
+.urg-option[data-val="alta"].selected .urg-label{color:var(--warn)}
+.urg-option[data-val="media"].selected{border-color:var(--o);background:var(--o4)}
+.urg-option[data-val="media"].selected .urg-label{color:var(--o)}
+.urg-option[data-val="normal"].selected{border-color:var(--succ);background:rgba(34,197,94,.08)}
+.urg-option[data-val="normal"].selected .urg-label{color:var(--succ)}
+
+/* ── TAGS ── */
+.tags-grid{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.tag{
+  background:var(--o3);color:var(--o);padding:4px 11px;
+  border-radius:20px;font-size:11px;font-weight:500;
+  display:inline-flex;align-items:center;gap:4px;
+  border:1px solid rgba(247,148,29,.2)
+}
+.tag .tx{cursor:pointer;opacity:.5;font-size:13px;line-height:1;margin-left:1px}
+.tag .tx:hover{opacity:1}
+.add-row{display:flex;gap:6px;margin-top:7px}
+.add-row input{flex:1}
+
+/* ── TONE PILLS ── */
+.tone-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tone{
+  padding:5px 13px;border-radius:20px;font-size:11px;font-weight:500;
+  cursor:pointer;border:1px solid var(--brd);color:var(--t3);
+  background:var(--bg3);transition:all .15s;user-select:none
+}
+.tone.sel{background:var(--o4);color:var(--o);border-color:rgba(247,148,29,.4)}
+.tone:hover:not(.sel){background:var(--bg4);color:var(--t1)}
+
+/* ── ASSETS ── */
+.assets-area{border:1px solid var(--brd);border-radius:8px;overflow:hidden}
+.assets-tabs{display:flex;border-bottom:1px solid var(--brd)}
+.at{
+  padding:9px 16px;cursor:pointer;font-size:11px;font-weight:500;
+  color:var(--t3);border-bottom:2px solid transparent;transition:all .15s;user-select:none
+}
+.at:hover{color:var(--t1)}
+.at.act{color:var(--o);border-bottom-color:var(--o)}
+.assets-panel{padding:14px;display:none}
+.assets-panel.act{display:block}
+.drop-zone{
+  border:1.5px dashed rgba(247,148,29,.3);border-radius:8px;
+  padding:28px 20px;text-align:center;cursor:pointer;
+  transition:all .15s;background:var(--o3)
+}
+.drop-zone:hover,.drop-zone.over{border-color:var(--o);background:var(--o4)}
+.drop-zone svg{width:32px;height:32px;color:var(--o);margin-bottom:8px}
+.dz-title{font-size:13px;font-weight:500;margin-bottom:3px}
+.dz-sub{font-size:11px;color:var(--t3)}
+.file-list{margin-top:10px;display:flex;flex-direction:column;gap:5px}
+.file-item{
+  display:flex;align-items:center;gap:8px;padding:7px 10px;
+  background:var(--bg3);border-radius:6px;border:1px solid var(--brd);font-size:12px
+}
+.file-item .fi-icon{font-size:16px;flex-shrink:0}
+.file-item .fi-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--t2)}
+.file-item .fi-size{color:var(--t3);font-size:10px;flex-shrink:0}
+.file-item .fi-rm{cursor:pointer;color:var(--t3);font-size:16px;flex-shrink:0;line-height:1}
+.file-item .fi-rm:hover{color:var(--danger)}
+.drive-hint{
+  font-size:11px;color:var(--t3);margin-top:8px;line-height:1.6;
+  padding:10px 12px;background:var(--bg4);border-radius:6px
+}
+
+/* ── APPROVAL ── */
+.approval-section{
+  background:var(--bg3);padding:20px 24px;
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  border-top:1px solid var(--brd)
+}
+.appr-block{border:1px solid var(--brd);border-radius:8px;padding:14px 16px;background:var(--bg2)}
+.appr-title{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--t3);margin-bottom:10px;font-weight:600}
+.appr-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:6px 0;border-bottom:1px solid var(--brd2);font-size:12px
+}
+.appr-row:last-child{border-bottom:none}
+.appr-label{color:var(--t3)}
+.appr-pending{color:var(--t3);font-size:12px}
+.ab-input{
+  border:none;background:transparent;color:var(--t1);
+  font-size:12px;font-family:Inter,sans-serif;
+  outline:none;text-align:right;width:160px
+}
+.sb{padding:3px 10px;border-radius:12px;font-size:10px;font-weight:600;display:inline-block}
+.sb-pend{background:rgba(245,158,11,.1);color:var(--warn)}
+
+/* ── SEND BLOCK ── */
+.send-block{text-align:center;margin-top:24px;padding-bottom:8px}
+.send-hint{margin-top:8px;font-size:11px;color:var(--t3)}
+
+/* ── FOOTER ── */
+.brief-footer{text-align:center;padding:20px;font-size:10px;color:var(--t4);letter-spacing:1px;margin-top:4px}
+.brief-footer span{color:var(--o)}
+
+/* ── MODALS ── */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.72);
+  backdrop-filter:blur(10px);z-index:1000;
+  display:none;align-items:center;justify-content:center
+}
+.overlay.show{display:flex}
+.modal{
+  background:var(--bg2);border:1px solid var(--brd);
+  border-radius:14px;padding:40px;text-align:center;
+  max-width:460px;width:92%;animation:fadeUp .35s ease
+}
+.modal h3{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:1px;margin-bottom:8px}
+.modal h3 span{color:var(--o)}
+.modal p{color:var(--t2);font-size:13px;line-height:1.75;margin-bottom:16px}
+.check-circle{
+  width:64px;height:64px;border-radius:50%;
+  background:rgba(34,197,94,.1);display:flex;
+  align-items:center;justify-content:center;margin:0 auto 20px
+}
+.check-circle svg{width:30px;height:30px;color:var(--succ)}
+.code-box{
+  background:var(--bg4);border:1px solid rgba(247,148,29,.2);
+  border-radius:8px;padding:12px 16px;margin-bottom:18px
+}
+.code-label{font-size:10px;color:var(--t3);margin-bottom:4px;letter-spacing:1px}
+.code{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--o);letter-spacing:2px}
+.code-hint{font-size:11px;color:var(--t3);margin-bottom:16px!important}
+.spinner{
+  width:44px;height:44px;border:3px solid rgba(255,255,255,.1);
+  border-top-color:var(--o);border-radius:50%;
+  animation:spin .65s linear infinite;margin:0 auto 20px
+}
+
+/* ── ANIMATIONS ── */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.section{animation:fadeUp .4s ease both}
+.section:nth-child(1){animation-delay:.04s}.section:nth-child(2){animation-delay:.08s}
+.section:nth-child(3){animation-delay:.12s}.section:nth-child(4){animation-delay:.16s}
+.section:nth-child(5){animation-delay:.20s}.section:nth-child(6){animation-delay:.24s}
+.section:nth-child(7){animation-delay:.28s}.section:nth-child(8){animation-delay:.32s}
+.section:nth-child(9){animation-delay:.36s}.section:nth-child(10){animation-delay:.40s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  .page-wrapper{padding:16px 14px 48px}
+  .brief-header{flex-direction:column;gap:14px;align-items:flex-start}
+  .brief-title-block{text-align:left}
+  .field-row{grid-template-columns:1fr}
+  .client-grid{grid-template-columns:120px 1fr}
+  .approval-section{grid-template-columns:1fr}
+  .urgency-grid{grid-template-columns:repeat(2,1fr)}
+  .section-header{padding:13px 16px}
+  .section-body{padding:0 16px 18px}
+}
+
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- HEADER -->
+  <div class="brief-header">
+    <div class="brand-block">
+      <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FwYV8yIiBkYXRhLW5hbWU9IkNhcGEgMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgdmlld0JveD0iMCAwIDMxMC42NyAxMTMuOCI+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5jbHMtMSB7CiAgICAgICAgZmlsbDogbm9uZTsKICAgICAgfQoKICAgICAgLmNscy0yIHsKICAgICAgICBtYXNrOiB1cmwoI21hc2spOwogICAgICB9CgogICAgICAuY2xzLTMgewogICAgICAgIGZpbGw6ICNiNjE5MTk7CiAgICAgIH0KCiAgICAgIC5jbHMtMywgLmNscy00LCAuY2xzLTUsIC5jbHMtNiwgLmNscy03IHsKICAgICAgICBmaWxsLXJ1bGU6IGV2ZW5vZGQ7CiAgICAgIH0KCiAgICAgIC5jbHMtNCwgLmNscy04IHsKICAgICAgICBmaWxsOiAjZmZmOwogICAgICB9CgogICAgICAuY2xzLTkgewogICAgICAgIGlzb2xhdGlvbjogaXNvbGF0ZTsKICAgICAgfQoKICAgICAgLmNscy0xMCB7CiAgICAgICAgbWFzazogdXJsKCNtYXNrLTIpOwogICAgICB9CgogICAgICAuY2xzLTExIHsKICAgICAgICBtYXNrOiB1cmwoI21hc2stMyk7CiAgICAgIH0KCiAgICAgIC5jbHMtMTIgewogICAgICAgIG1hc2s6IHVybCgjbWFzay00KTsKICAgICAgfQoKICAgICAgLmNscy0xMyB7CiAgICAgICAgbWFzazogdXJsKCNtYXNrLTUpOwogICAgICB9CgogICAgICAuY2xzLTE0IHsKICAgICAgICBtYXNrOiB1cmwoI21hc2stNyk7CiAgICAgIH0KCiAgICAgIC5jbHMtMTUgewogICAgICAgIG1hc2s6IHVybCgjbWFzay02KTsKICAgICAgfQoKICAgICAgLmNscy0xNiB7CiAgICAgICAgbWFzazogdXJsKCNtYXNrLTEpOwogICAgICB9CgogICAgICAuY2xzLTE3IHsKICAgICAgICBtYXNrOiB1cmwoI21hc2stOSk7CiAgICAgIH0KCiAgICAgIC5jbHMtMTggewogICAgICAgIG1hc2s6IHVybCgjbWFzay04KTsKICAgICAgfQoKICAgICAgLmNscy0xOSB7CiAgICAgICAgZmlsbDogI2RkODIxNzsKICAgICAgfQoKICAgICAgLmNscy0yMCB7CiAgICAgICAgZmlsbDogdXJsKCNEZWdyYWRhZG9fc2luX25vbWJyZV8zNS0zKTsKICAgICAgfQoKICAgICAgLmNscy0yMSB7CiAgICAgICAgZmlsbDogdXJsKCNEZWdyYWRhZG9fc2luX25vbWJyZV8zNS00KTsKICAgICAgfQoKICAgICAgLmNscy0yMiB7CiAgICAgICAgZmlsbDogdXJsKCNEZWdyYWRhZG9fc2luX25vbWJyZV8zNS0yKTsKICAgICAgfQoKICAgICAgLmNscy0yMyB7CiAgICAgICAgZmlsbDogdXJsKCNEZWdyYWRhZG9fc2luX25vbWJyZV8zMy0yKTsKICAgICAgfQoKICAgICAgLmNscy0yNCB7CiAgICAgICAgZmlsbDogdXJsKCNEZWdyYWRhZG9fc2luX25vbWJyZV8zMy00KTsKICAgICAgfQoKICAgICAgLmNscy0yNSB7CiAgICAgICAgZmlsbDogdXJsKCNEZWdyYWRhZG9fc2luX25vbWJyZV8zMy02KTsKICAgICAgfQoKICAgICAgLmNscy0yNiB7CiAgICAgICAgZmlsbDogdXJsKCNEZWdyYWRhZG9fc2luX25vbWJyZV8zMy0zKTsKICAgICAgfQoKICAgICAgLmNscy0yNyB7CiAgICAgICAgZmlsbDogdXJsKCNEZWdyYWRhZG9fc2luX25vbWJyZV8zMy01KTsKICAgICAgfQoKICAgICAgLmNscy0yOCB7CiAgICAgICAgZmlsbDogdXJsKCNEZWdyYWRhZG9fc2luX25vbWJyZV8zNC0zKTsKICAgICAgfQoKICAgICAgLmNscy0yOSB7CiAgICAgICAgZmlsbDogdXJsKCNEZWdyYWRhZG9fc2luX25vbWJyZV8zNC02KTsKICAgICAgfQoKICAgICAgLmNscy0zMCB7CiAgICAgICAgZmlsbDogdXJsKCNEZWdyYWRhZG9fc2luX25vbWJyZV8zNC0yKTsKICAgICAgfQoKICAgICAgLmNscy0zMSB7CiAgICAgICAgZmlsbDogdXJsKCNEZWdyYWRhZG9fc2luX25vbWJyZV8zNC00KTsKICAgICAgfQoKICAgICAgLmNscy0zMiB7CiAgICAgICAgZmlsbDogdXJsKCNEZWdyYWRhZG9fc2luX25vbWJyZV8zNC01KTsKICAgICAgfQoKICAgICAgLmNscy01IHsKICAgICAgICBmaWxsOiAjZjNjNzQzOwogICAgICB9CgogICAgICAuY2xzLTMzIHsKICAgICAgICBjbGlwLXBhdGg6IHVybCgjY2xpcHBhdGgtMTcpOwogICAgICB9CgogICAgICAuY2xzLTM0IHsKICAgICAgICBjbGlwLXBhdGg6IHVybCgjY2xpcHBhdGgtMTkpOwogICAgICB9CgogICAgICAuY2xzLTM1IHsKICAgICAgICBjbGlwLXBhdGg6IHVybCgjY2xpcHBhdGgtMTEpOwogICAgICB9CgogICAgICAuY2xzLTM2IHsKICAgICAgICBjbGlwLXBhdGg6IHVybCgjY2xpcHBhdGgtMTYpOwogICAgICB9CgogICAgICAuY2xzLTM3IHsKICAgICAgICBjbGlwLXBhdGg6IHVybCgjY2xpcHBhdGgtMTgpOwogICAgICB9CgogICAgICAuY2xzLTM4IHsKICAgICAgICBjbGlwLXBhdGg6IHVybCgjY2xpcHBhdGgtMTApOwogICAgICB9CgogICAgICAuY2xzLTM5IHsKICAgICAgICBjbGlwLXBhdGg6IHVybCgjY2xpcHBhdGgtMTUpOwogICAgICB9CgogICAgICAuY2xzLTQwIHsKICAgICAgICBjbGlwLXBhdGg6IHVybCgjY2xpcHBhdGgtMTMpOwogICAgICB9CgogICAgICAuY2xzLTQxIHsKICAgICAgICBjbGlwLXBhdGg6IHVybCgjY2xpcHBhdGgtMTQpOwogICAgICB9CgogICAgICAuY2xzLTQyIHsKICAgICAgICBjbGlwLXBhdGg6IHVybCgjY2xpcHBhdGgtMTIpOwogICAgICB9CgogICAgICAuY2xzLTQzIHsKICAgICAgICBjbGlwLXBhdGg6IHVybCgjY2xpcHBhdGgtMjApOwogICAgICB9CgogICAgICAuY2xzLTQ0IHsKICAgICAgICBjbGlwLXBhdGg6IHVybCgjY2xpcHBhdGgtMjEpOwogICAgICB9CgogICAgICAuY2xzLTQ1IHsKICAgICAgICBjbGlwLXBhdGg6IHVybCgjY2xpcHBhdGgtMSk7CiAgICAgIH0KCiAgICAgIC5jbHMtNDYgewogICAgICAgIGNsaXAtcGF0aDogdXJsKCNjbGlwcGF0aC0zKTsKICAgICAgfQoKICAgICAgLmNscy00NyB7CiAgICAgICAgY2xpcC1wYXRoOiB1cmwoI2NsaXBwYXRoLTQpOwogICAgICB9CgogICAgICAuY2xzLTQ4IHsKICAgICAgICBjbGlwLXBhdGg6IHVybCgjY2xpcHBhdGgtMik7CiAgICAgIH0KCiAgICAgIC5jbHMtNDkgewogICAgICAgIGNsaXAtcGF0aDogdXJsKCNjbGlwcGF0aC03KTsKICAgICAgfQoKICAgICAgLmNscy01MCB7CiAgICAgICAgY2xpcC1wYXRoOiB1cmwoI2NsaXBwYXRoLTYpOwogICAgICB9CgogICAgICAuY2xzLTUxIHsKICAgICAgICBjbGlwLXBhdGg6IHVybCgjY2xpcHBhdGgtOSk7CiAgICAgIH0KCiAgICAgIC5jbHMtNTIgewogICAgICAgIGNsaXAtcGF0aDogdXJsKCNjbGlwcGF0aC04KTsKICAgICAgfQoKICAgICAgLmNscy01MyB7CiAgICAgICAgY2xpcC1wYXRoOiB1cmwoI2NsaXBwYXRoLTUpOwogICAgICB9CgogICAgICAuY2xzLTYgewogICAgICAgIGZpbGw6ICM1NzExMTE7CiAgICAgIH0KCiAgICAgIC5jbHMtNTQgewogICAgICAgIGZpbGw6IHVybCgjRGVncmFkYWRvX3Npbl9ub21icmVfMzUpOwogICAgICB9CgogICAgICAuY2xzLTU1IHsKICAgICAgICBmaWxsOiB1cmwoI0RlZ3JhZGFkb19zaW5fbm9tYnJlXzM0KTsKICAgICAgfQoKICAgICAgLmNscy01NiB7CiAgICAgICAgZmlsbDogdXJsKCNEZWdyYWRhZG9fc2luX25vbWJyZV8zMyk7CiAgICAgIH0KCiAgICAgIC5jbHMtNTcgewogICAgICAgIG1hc2s6IHVybCgjbWFzay0xMCk7CiAgICAgIH0KCiAgICAgIC5jbHMtNTggewogICAgICAgIG1hc2s6IHVybCgjbWFzay0xMSk7CiAgICAgIH0KCiAgICAgIC5jbHMtNyB7CiAgICAgICAgZmlsbDogI2JjZDBkYzsKICAgICAgfQoKICAgICAgLmNscy01OSB7CiAgICAgICAgY2xpcC1wYXRoOiB1cmwoI2NsaXBwYXRoKTsKICAgICAgfQogICAgPC9zdHlsZT4KICAgIDxjbGlwUGF0aCBpZD0iY2xpcHBhdGgiPgogICAgICA8cmVjdCBjbGFzcz0iY2xzLTEiIHg9IjAiIHk9IjYwLjQ3IiB3aWR0aD0iNDAuMTgiIGhlaWdodD0iMTYuNTQiLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8Y2xpcFBhdGggaWQ9ImNsaXBwYXRoLTEiPgogICAgICA8cmVjdCBjbGFzcz0iY2xzLTEiIHg9IjAiIHk9IjYwLjQ3IiB3aWR0aD0iNDAuMTgiIGhlaWdodD0iMTYuNTQiLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9IkRlZ3JhZGFkb19zaW5fbm9tYnJlXzM0IiBkYXRhLW5hbWU9IkRlZ3JhZGFkbyBzaW4gbm9tYnJlIDM0IiB4MT0iNDkxLjc4IiB5MT0iNDE3LjY0IiB4Mj0iNDkyLjc4IiB5Mj0iNDE3LjY0IiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKC00MjYxNi40IC0zNjExNy4xOCkgc2NhbGUoODYuNjQpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bWFzayBpZD0ibWFzay0xIiB4PSItMi44OCIgeT0iNTMuNDgiIHdpZHRoPSI0NS45MyIgaGVpZ2h0PSIzMC41MSIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxyZWN0IGNsYXNzPSJjbHMtNTUiIHg9IjguNCIgeT0iNDcuNSIgd2lkdGg9IjIzLjM4IiBoZWlnaHQ9IjQyLjQ3IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNTEuMTIgNzYuMzcpIHJvdGF0ZSgtNzkuODIpIi8+CiAgICA8L21hc2s+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9IkRlZ3JhZGFkb19zaW5fbm9tYnJlXzMzIiBkYXRhLW5hbWU9IkRlZ3JhZGFkbyBzaW4gbm9tYnJlIDMzIiB4MT0iNDkxLjc4IiB5MT0iNDE3LjY0IiB4Mj0iNDkyLjc4IiB5Mj0iNDE3LjY0IiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKC00MjYxNi40IC0zNjExNy4xOCkgc2NhbGUoODYuNjQpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bWFzayBpZD0ibWFzayIgeD0iLTIuODgiIHk9IjUzLjQ4IiB3aWR0aD0iNDUuOTMiIGhlaWdodD0iMzAuNTEiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8ZyBjbGFzcz0iY2xzLTU5Ij4KICAgICAgICA8cmVjdCB4PSIwIiB5PSI1OC4zIiB3aWR0aD0iNDAuMTgiIGhlaWdodD0iMTguNzEiLz4KICAgICAgICA8ZyBjbGFzcz0iY2xzLTkiPgogICAgICAgICAgPGcgY2xhc3M9ImNscy00NSI+CiAgICAgICAgICAgIDxnIGNsYXNzPSJjbHMtMTYiPgogICAgICAgICAgICAgIDxyZWN0IGNsYXNzPSJjbHMtNTYiIHg9IjguNCIgeT0iNDcuNSIgd2lkdGg9IjIzLjM4IiBoZWlnaHQ9IjQyLjQ3IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNTEuMTIgNzYuMzcpIHJvdGF0ZSgtNzkuODIpIi8+CiAgICAgICAgICAgIDwvZz4KICAgICAgICAgIDwvZz4KICAgICAgICA8L2c+CiAgICAgIDwvZz4KICAgIDwvbWFzaz4KICAgIDxjbGlwUGF0aCBpZD0iY2xpcHBhdGgtMiI+CiAgICAgIDxyZWN0IGNsYXNzPSJjbHMtMSIgeD0iMCIgeT0iNjAuNDciIHdpZHRoPSI0MC4xOCIgaGVpZ2h0PSIxNi41NCIvPgogICAgPC9jbGlwUGF0aD4KICAgIDxjbGlwUGF0aCBpZD0iY2xpcHBhdGgtMyI+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTI5Ljg4LDQ4LjRjNC4zMy0xLjEsOS44OS0uNzgsMTQuMzEsMy41Ny01Ljg1LjE2LTEwLjA3Ljg2LTE0Ljk4LDMuNDRoMGM2LjE5LS42MiwxNC40OCwyLjUzLDE4LjI3LDYuMzItNC40Mi0uOTItOS45Ni0uMjEtMTQuNDIsMS4zNiwyLjIyLDEuMTksMy41NywxLjg3LDYuNDIsNC42LTEuODYtLjEzLTUuMjUuMjItOC4yLDEuNDEsMS45OSwxLjY1LDMuNDksNC4yOSw0LjQ4LDcuOSwyLjQsMi45LDQuODUsNi4xNSw3LjUzLDkuNDgsMjMuNDMsMTYuMzgsNDMuODQsMTIuNjksNTUuMjIsMy4yNS02Ljc2LTI3LjU2LTMwLjYzLTQzLjQ2LTU0LjExLTQzLjQ2LTQuOTEsMC05LjguNjktMTQuNTEsMi4xMiIvPgogICAgPC9jbGlwUGF0aD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iRGVncmFkYWRvX3Npbl9ub21icmVfMzUiIGRhdGEtbmFtZT0iRGVncmFkYWRvIHNpbiBub21icmUgMzUiIHgxPSI0OTkuMDciIHkxPSI0MjAuMTkiIHgyPSI1MDAuMDciIHkyPSI0MjAuMTkiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTQyNDI0LjU1IDUwNTczLjk1KSByb3RhdGUoLTkwKSBzY2FsZSgxMDEuMTIpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2M4MjMxOCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNGI4MzEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8Y2xpcFBhdGggaWQ9ImNsaXBwYXRoLTQiPgogICAgICA8cmVjdCBjbGFzcz0iY2xzLTEiIHg9IjI5LjIiIHk9IjQ2LjI4IiB3aWR0aD0iNjkuMyIgaGVpZ2h0PSI0OS41NiIvPgogICAgPC9jbGlwUGF0aD4KICAgIDxjbGlwUGF0aCBpZD0iY2xpcHBhdGgtNSI+CiAgICAgIDxyZWN0IGNsYXNzPSJjbHMtMSIgeD0iMjkuMiIgeT0iNDYuMjgiIHdpZHRoPSI2OS4zIiBoZWlnaHQ9IjQ5LjU2Ii8+CiAgICA8L2NsaXBQYXRoPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJEZWdyYWRhZG9fc2luX25vbWJyZV8zNC0yIiBkYXRhLW5hbWU9IkRlZ3JhZGFkbyBzaW4gbm9tYnJlIDM0IiB4MT0iNDkxLjgzIiB5MT0iNDI4LjU1IiB4Mj0iNDkyLjgzIiB5Mj0iNDI4LjU1IiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKDc0MTAxLjc2IC04NTAyMC4xNikgcm90YXRlKDkwKSBzY2FsZSgxNzIuNzYpIiB4bGluazpocmVmPSIjRGVncmFkYWRvX3Npbl9ub21icmVfMzQiLz4KICAgIDxtYXNrIGlkPSJtYXNrLTMiIHg9IjQuNDkiIHk9IjExLjczIiB3aWR0aD0iMTE4LjcyIiBoZWlnaHQ9IjExOC42NyIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxyZWN0IGNsYXNzPSJjbHMtMzAiIHg9IjIyLjEyIiB5PSIyOC44MSIgd2lkdGg9IjgzLjQ3IiBoZWlnaHQ9Ijg0LjUxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMzEuNjcgNjkuNSkgcm90YXRlKC00Ny4xMikiLz4KICAgIDwvbWFzaz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iRGVncmFkYWRvX3Npbl9ub21icmVfMzMtMiIgZGF0YS1uYW1lPSJEZWdyYWRhZG8gc2luIG5vbWJyZSAzMyIgeDE9IjQ5MS44MyIgeTE9IjQyOC41NSIgeDI9IjQ5Mi44MyIgeTI9IjQyOC41NSIgZ3JhZGllbnRUcmFuc2Zvcm09InRyYW5zbGF0ZSg3NDEwMS43NiAtODUwMjAuMTYpIHJvdGF0ZSg5MCkgc2NhbGUoMTcyLjc2KSIgeGxpbms6aHJlZj0iI0RlZ3JhZGFkb19zaW5fbm9tYnJlXzMzIi8+CiAgICA8bWFzayBpZD0ibWFzay0yIiB4PSI0LjQ5IiB5PSIxMS43MyIgd2lkdGg9IjExOC43MiIgaGVpZ2h0PSIxMTguNjciIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8ZyBjbGFzcz0iY2xzLTQ3Ij4KICAgICAgICA8cmVjdCB4PSIyOS4yIiB5PSI0MC4xNCIgd2lkdGg9IjY5LjMiIGhlaWdodD0iNTUuNyIvPgogICAgICAgIDxnIGNsYXNzPSJjbHMtOSI+CiAgICAgICAgICA8ZyBjbGFzcz0iY2xzLTUzIj4KICAgICAgICAgICAgPGcgY2xhc3M9ImNscy0xMSI+CiAgICAgICAgICAgICAgPHJlY3QgY2xhc3M9ImNscy0yMyIgeD0iMjIuMTIiIHk9IjI4LjgxIiB3aWR0aD0iODMuNDciIGhlaWdodD0iODQuNTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0zMS42NyA2OS41KSByb3RhdGUoLTQ3LjEyKSIvPgogICAgICAgICAgICA8L2c+CiAgICAgICAgICA8L2c+CiAgICAgICAgPC9nPgogICAgICA8L2c+CiAgICA8L21hc2s+CiAgICA8Y2xpcFBhdGggaWQ9ImNsaXBwYXRoLTYiPgogICAgICA8cmVjdCBjbGFzcz0iY2xzLTEiIHg9IjI5LjIiIHk9IjQ2LjI4IiB3aWR0aD0iNjkuMyIgaGVpZ2h0PSI0OS41NiIvPgogICAgPC9jbGlwUGF0aD4KICAgIDxjbGlwUGF0aCBpZD0iY2xpcHBhdGgtNyI+CiAgICAgIDxyZWN0IGNsYXNzPSJjbHMtMSIgeD0iNDMuMjkiIHk9Ijc1LjkzIiB3aWR0aD0iNTUuMjIiIGhlaWdodD0iMjEuODciLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8Y2xpcFBhdGggaWQ9ImNsaXBwYXRoLTgiPgogICAgICA8cmVjdCBjbGFzcz0iY2xzLTEiIHg9IjQzLjI5IiB5PSI3NS45MyIgd2lkdGg9IjU1LjIxIiBoZWlnaHQ9IjIxLjg4Ii8+CiAgICA8L2NsaXBQYXRoPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJEZWdyYWRhZG9fc2luX25vbWJyZV8zNC0zIiBkYXRhLW5hbWU9IkRlZ3JhZGFkbyBzaW4gbm9tYnJlIDM0IiB4MT0iNDg3LjQyIiB5MT0iNDIzLjM1IiB4Mj0iNDg4LjQyIiB5Mj0iNDIzLjM1IiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKC00NzQ1NC4zMSAtNDExNDkuMzIpIHNjYWxlKDk3LjQpIiB4bGluazpocmVmPSIjRGVncmFkYWRvX3Npbl9ub21icmVfMzQiLz4KICAgIDxtYXNrIGlkPSJtYXNrLTUiIHg9IjM1LjAxIiB5PSI1NS4wMyIgd2lkdGg9IjcxLjc3IiBoZWlnaHQ9IjYzLjY3IiBtYXNrVW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHJlY3QgY2xhc3M9ImNscy0yOCIgeD0iNDEuMjQiIHk9IjY1LjQzIiB3aWR0aD0iNTkuMzEiIGhlaWdodD0iNDIuODciIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yOS43MiAzNy4zOSkgcm90YXRlKC0yNC41OSkiLz4KICAgIDwvbWFzaz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iRGVncmFkYWRvX3Npbl9ub21icmVfMzMtMyIgZGF0YS1uYW1lPSJEZWdyYWRhZG8gc2luIG5vbWJyZSAzMyIgeDE9IjQ4Ny40MiIgeTE9IjQyMy4zNSIgeDI9IjQ4OC40MiIgeTI9IjQyMy4zNSIgZ3JhZGllbnRUcmFuc2Zvcm09InRyYW5zbGF0ZSgtNDc0NTQuMzEgLTQxMTQ5LjMzKSBzY2FsZSg5Ny40KSIgeGxpbms6aHJlZj0iI0RlZ3JhZGFkb19zaW5fbm9tYnJlXzMzIi8+CiAgICA8bWFzayBpZD0ibWFzay00IiB4PSIzNS4wMSIgeT0iNTUuMDMiIHdpZHRoPSI3MS43NyIgaGVpZ2h0PSI2My42NyIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxnIGNsYXNzPSJjbHMtNDkiPgogICAgICAgIDxyZWN0IHg9IjQzLjI5IiB5PSI3NS45MyIgd2lkdGg9IjU1LjIxIiBoZWlnaHQ9IjI2Ljk0Ii8+CiAgICAgICAgPGcgY2xhc3M9ImNscy05Ij4KICAgICAgICAgIDxnIGNsYXNzPSJjbHMtNTIiPgogICAgICAgICAgICA8ZyBjbGFzcz0iY2xzLTEzIj4KICAgICAgICAgICAgICA8cmVjdCBjbGFzcz0iY2xzLTI2IiB4PSI0MS4yNCIgeT0iNjUuNDMiIHdpZHRoPSI1OS4zMSIgaGVpZ2h0PSI0Mi44NyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTI5LjcyIDM3LjM5KSByb3RhdGUoLTI0LjU5KSIvPgogICAgICAgICAgICA8L2c+CiAgICAgICAgICA8L2c+CiAgICAgICAgPC9nPgogICAgICA8L2c+CiAgICA8L21hc2s+CiAgICA8Y2xpcFBhdGggaWQ9ImNsaXBwYXRoLTkiPgogICAgICA8cmVjdCBjbGFzcz0iY2xzLTEiIHg9IjQzLjI5IiB5PSI3NS45MyIgd2lkdGg9IjU1LjIyIiBoZWlnaHQ9IjIxLjg3Ii8+CiAgICA8L2NsaXBQYXRoPgogICAgPGNsaXBQYXRoIGlkPSJjbGlwcGF0aC0xMCI+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTQzLjI5LDg2LjQ5YzYuNDMsNy45OSwxNC4yMiwxNi40NSwyNi4wMywyMS42NSwxNy44LDcuMzEsMzQuMzYsNi45OCw0OCwxLjY5LDI1LjMtMjUuNzEsMy42NS01My4xOC0yMC4wOC02MC4zNCwxNC43Miw5LjM2LDIuOTksNjUuMDgtNTMuOTUsMzcuMDEiLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9IkRlZ3JhZGFkb19zaW5fbm9tYnJlXzM1LTIiIGRhdGEtbmFtZT0iRGVncmFkYWRvIHNpbiBub21icmUgMzUiIHgxPSI1MDEuMTgiIHkxPSI0MzAuNDEiIHgyPSI1MDIuMTgiIHkyPSI0MzAuNDEiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDE5OTguNSAzNjAzNS40Nykgcm90YXRlKDE4MCkgc2NhbGUoODMuNTMpIiB4bGluazpocmVmPSIjRGVncmFkYWRvX3Npbl9ub21icmVfMzUiLz4KICAgIDxjbGlwUGF0aCBpZD0iY2xpcHBhdGgtMTEiPgogICAgICA8cmVjdCBjbGFzcz0iY2xzLTEiIHg9IjQzLjI5IiB5PSI3OC4yNCIgd2lkdGg9Ijg1LjM2IiBoZWlnaHQ9IjM1LjQ4Ii8+CiAgICA8L2NsaXBQYXRoPgogICAgPGNsaXBQYXRoIGlkPSJjbGlwcGF0aC0xMiI+CiAgICAgIDxyZWN0IGNsYXNzPSJjbHMtMSIgeD0iNDMuMjkiIHk9Ijc4LjI0IiB3aWR0aD0iODUuMzYiIGhlaWdodD0iMzUuNDgiLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9IkRlZ3JhZGFkb19zaW5fbm9tYnJlXzM0LTQiIGRhdGEtbmFtZT0iRGVncmFkYWRvIHNpbiBub21icmUgMzQiIHgxPSI0OTYuNTciIHkxPSI0MjIuODYiIHgyPSI0OTcuNTciIHkyPSI0MjIuODYiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTg5NzkyLjgzIDEwNTc5Mi45NCkgcm90YXRlKC05MCkgc2NhbGUoMjEyLjU1KSIgeGxpbms6aHJlZj0iI0RlZ3JhZGFkb19zaW5fbm9tYnJlXzM0Ii8+CiAgICA8bWFzayBpZD0ibWFzay03IiB4PSIyNS43OCIgeT0iMzYuMTEiIHdpZHRoPSIxMjAuMzkiIGhlaWdodD0iMTE5Ljc1IiBtYXNrVW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHJlY3QgY2xhc3M9ImNscy0zMSIgeD0iNDQuNzkiIHk9IjUxLjk5IiB3aWR0aD0iODIuMzUiIGhlaWdodD0iODcuOTkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC00Mi44NCA5OS4yKSByb3RhdGUoLTQ5LjU4KSIvPgogICAgPC9tYXNrPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJEZWdyYWRhZG9fc2luX25vbWJyZV8zMy00IiBkYXRhLW5hbWU9IkRlZ3JhZGFkbyBzaW4gbm9tYnJlIDMzIiB4MT0iNDk2LjU3IiB5MT0iNDIyLjg2IiB4Mj0iNDk3LjU3IiB5Mj0iNDIyLjg2IiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKC04OTc5Mi44MyAxMDU3OTIuOTQpIHJvdGF0ZSgtOTApIHNjYWxlKDIxMi41NSkiIHhsaW5rOmhyZWY9IiNEZWdyYWRhZG9fc2luX25vbWJyZV8zMyIvPgogICAgPG1hc2sgaWQ9Im1hc2stNiIgeD0iMjUuNzgiIHk9IjM2LjExIiB3aWR0aD0iMTIwLjM5IiBoZWlnaHQ9IjExOS43NSIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxnIGNsYXNzPSJjbHMtMzUiPgogICAgICAgIDxyZWN0IHg9IjQzLjI5IiB5PSI3OC4yNCIgd2lkdGg9Ijg2Ljk4IiBoZWlnaHQ9IjM3LjIiLz4KICAgICAgICA8ZyBjbGFzcz0iY2xzLTkiPgogICAgICAgICAgPGcgY2xhc3M9ImNscy00MiI+CiAgICAgICAgICAgIDxnIGNsYXNzPSJjbHMtMTQiPgogICAgICAgICAgICAgIDxyZWN0IGNsYXNzPSJjbHMtMjQiIHg9IjQ0Ljc5IiB5PSI1MS45OSIgd2lkdGg9IjgyLjM1IiBoZWlnaHQ9Ijg3Ljk5IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNDIuODQgOTkuMikgcm90YXRlKC00OS41OCkiLz4KICAgICAgICAgICAgPC9nPgogICAgICAgICAgPC9nPgogICAgICAgIDwvZz4KICAgICAgPC9nPgogICAgPC9tYXNrPgogICAgPGNsaXBQYXRoIGlkPSJjbGlwcGF0aC0xMyI+CiAgICAgIDxyZWN0IGNsYXNzPSJjbHMtMSIgeD0iNDMuMjkiIHk9Ijc4LjI0IiB3aWR0aD0iODUuMzYiIGhlaWdodD0iMzUuNDgiLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8Y2xpcFBhdGggaWQ9ImNsaXBwYXRoLTE0Ij4KICAgICAgPHJlY3QgY2xhc3M9ImNscy0xIiB4PSI5Ny4yNCIgeT0iNDkuNDkiIHdpZHRoPSIzMS40MiIgaGVpZ2h0PSI2MC4zNCIvPgogICAgPC9jbGlwUGF0aD4KICAgIDxjbGlwUGF0aCBpZD0iY2xpcHBhdGgtMTUiPgogICAgICA8cmVjdCBjbGFzcz0iY2xzLTEiIHg9Ijk3LjI0IiB5PSI0OS40OSIgd2lkdGg9IjMxLjQyIiBoZWlnaHQ9IjYwLjM0Ii8+CiAgICA8L2NsaXBQYXRoPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJEZWdyYWRhZG9fc2luX25vbWJyZV8zNC01IiBkYXRhLW5hbWU9IkRlZ3JhZGFkbyBzaW4gbm9tYnJlIDM0IiB4MT0iNDk2LjA1IiB5MT0iNDE4LjkzIiB4Mj0iNDk3LjA1IiB5Mj0iNDE4LjkzIiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKC00NDM4MS40NyA1MjgxNS4xNSkgcm90YXRlKC05MCkgc2NhbGUoMTA2LjIxKSIgeGxpbms6aHJlZj0iI0RlZ3JhZGFkb19zaW5fbm9tYnJlXzM0Ii8+CiAgICA8bWFzayBpZD0ibWFzay05IiB4PSI3NS41OCIgeT0iMzguMjEiIHdpZHRoPSI3NC43NCIgaGVpZ2h0PSI4Mi44OSIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxyZWN0IGNsYXNzPSJjbHMtMzIiIHg9Ijg2LjcyIiB5PSI0NS43NSIgd2lkdGg9IjUyLjQ1IiBoZWlnaHQ9IjY3LjgxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMjIuMTIgNTAuMzMpIHJvdGF0ZSgtMjIuOTQpIi8+CiAgICA8L21hc2s+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9IkRlZ3JhZGFkb19zaW5fbm9tYnJlXzMzLTUiIGRhdGEtbmFtZT0iRGVncmFkYWRvIHNpbiBub21icmUgMzMiIHgxPSI0OTYuMDUiIHkxPSI0MTguOTMiIHgyPSI0OTcuMDUiIHkyPSI0MTguOTMiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTQ0MzgxLjQ3IDUyODE1LjE2KSByb3RhdGUoLTkwKSBzY2FsZSgxMDYuMjEpIiB4bGluazpocmVmPSIjRGVncmFkYWRvX3Npbl9ub21icmVfMzMiLz4KICAgIDxtYXNrIGlkPSJtYXNrLTgiIHg9Ijc1LjU4IiB5PSIzOC4yMSIgd2lkdGg9Ijc0Ljc0IiBoZWlnaHQ9IjgyLjg5IiBtYXNrVW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPGcgY2xhc3M9ImNscy00MSI+CiAgICAgICAgPHJlY3QgeD0iOTcuMjQiIHk9IjQ5LjQ5IiB3aWR0aD0iNDUuMzgiIGhlaWdodD0iNjAuMzQiLz4KICAgICAgICA8ZyBjbGFzcz0iY2xzLTkiPgogICAgICAgICAgPGcgY2xhc3M9ImNscy0zOSI+CiAgICAgICAgICAgIDxnIGNsYXNzPSJjbHMtMTciPgogICAgICAgICAgICAgIDxyZWN0IGNsYXNzPSJjbHMtMjciIHg9Ijg2LjcyIiB5PSI0NS43NSIgd2lkdGg9IjUyLjQ1IiBoZWlnaHQ9IjY3LjgxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMjIuMTIgNTAuMzMpIHJvdGF0ZSgtMjIuOTQpIi8+CiAgICAgICAgICAgIDwvZz4KICAgICAgICAgIDwvZz4KICAgICAgICA8L2c+CiAgICAgIDwvZz4KICAgIDwvbWFzaz4KICAgIDxjbGlwUGF0aCBpZD0iY2xpcHBhdGgtMTYiPgogICAgICA8cmVjdCBjbGFzcz0iY2xzLTEiIHg9Ijk3LjI0IiB5PSI0OS40OSIgd2lkdGg9IjMxLjQyIiBoZWlnaHQ9IjYwLjM0Ii8+CiAgICA8L2NsaXBQYXRoPgogICAgPGNsaXBQYXRoIGlkPSJjbGlwcGF0aC0xNyI+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTExMi41LDE5LjYxYy0xMy42OSw2LjA5LTEwLjEzLDkuMi0xNy42OSwxMy40LTMuODIsMi4xMi02LjQ3LDQuMzgtNy41NCw2LjYuMSwzLjQzLDMuNDMsNS4zNyw5Ljk5LDUuOCwzLjYzLjMxLDcuMTMtLjE3LDEwLjUzLS42NSw2LjgyLS45NiwxMy4xOS0xLjkzLDE5LjE5LDMuNTEtNi4zOC0uNzEtNy4wNSwxLjg1LTEwLjUsMy4zNSw4Ljg0LTEuMTUsMTkuMDQsMS44MywyNC42OCwxMC43Ni0zLjA5LTEuODItNy4xOS0xLjgxLTkuOTMtMS44Miw5LjEsMS44MSwxNS42MSwxNi44NiwxMi41NywyOC4xNCwxNy4zNy0yNS41NiwxMy45Ni02NC43OC0yOC4yMS04OC43LTIuOSw2LjQ4LDEuMzQsMTcuNjQtMy4wOSwxOS42MSIvPgogICAgPC9jbGlwUGF0aD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iRGVncmFkYWRvX3Npbl9ub21icmVfMzUtMyIgZGF0YS1uYW1lPSJEZWdyYWRhZG8gc2luIG5vbWJyZSAzNSIgeDE9IjQ5Ni42MSIgeTE9IjQxOS4xMSIgeDI9IjQ5Ny42MSIgeTI9IjQxOS4xMSIgZ3JhZGllbnRUcmFuc2Zvcm09InRyYW5zbGF0ZSgtNDQzMTEuOTIgNTI3NDQuMDkpIHJvdGF0ZSgtOTApIHNjYWxlKDEwNi4wMykiIHhsaW5rOmhyZWY9IiNEZWdyYWRhZG9fc2luX25vbWJyZV8zNSIvPgogICAgPGNsaXBQYXRoIGlkPSJjbGlwcGF0aC0xOCI+CiAgICAgIDxyZWN0IGNsYXNzPSJjbHMtMSIgeD0iMTE1LjU5IiB3aWR0aD0iMzguMDUiIGhlaWdodD0iODguNyIvPgogICAgPC9jbGlwUGF0aD4KICAgIDxjbGlwUGF0aCBpZD0iY2xpcHBhdGgtMTkiPgogICAgICA8cmVjdCBjbGFzcz0iY2xzLTEiIHg9IjExNS41OSIgd2lkdGg9IjM4LjA1IiBoZWlnaHQ9Ijg4LjciLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9IkRlZ3JhZGFkb19zaW5fbm9tYnJlXzM0LTYiIGRhdGEtbmFtZT0iRGVncmFkYWRvIHNpbiBub21icmUgMzQiIHgxPSI0OTYuNTciIHkxPSI0MjIuODYiIHgyPSI0OTcuNTciIHkyPSI0MjIuODYiIGdyYWRpZW50VHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTg5NzQ0LjI2IDEwNTczNy44KSByb3RhdGUoLTkwKSBzY2FsZSgyMTIuNTUpIiB4bGluazpocmVmPSIjRGVncmFkYWRvX3Npbl9ub21icmVfMzQiLz4KICAgIDxtYXNrIGlkPSJtYXNrLTExIiB4PSI3MS44MSIgeT0iLTE4Ljc4IiB3aWR0aD0iMTI1LjYyIiBoZWlnaHQ9IjEyNi4yNyIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxyZWN0IGNsYXNzPSJjbHMtMjkiIHg9Ijg4LjUyIiB5PSIxLjExIiB3aWR0aD0iOTIuMiIgaGVpZ2h0PSI4Ni40OCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTMuNTcgMTE4LjA5KSByb3RhdGUoLTQ5LjU4KSIvPgogICAgPC9tYXNrPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJEZWdyYWRhZG9fc2luX25vbWJyZV8zMy02IiBkYXRhLW5hbWU9IkRlZ3JhZGFkbyBzaW4gbm9tYnJlIDMzIiB4MT0iNDk2LjU3IiB5MT0iNDIyLjg2IiB4Mj0iNDk3LjU3IiB5Mj0iNDIyLjg2IiBncmFkaWVudFRyYW5zZm9ybT0idHJhbnNsYXRlKC04OTc0NC4yNiAxMDU3MzcuODIpIHJvdGF0ZSgtOTApIHNjYWxlKDIxMi41NSkiIHhsaW5rOmhyZWY9IiNEZWdyYWRhZG9fc2luX25vbWJyZV8zMyIvPgogICAgPG1hc2sgaWQ9Im1hc2stMTAiIHg9IjcxLjgxIiB5PSItMTguNzgiIHdpZHRoPSIxMjUuNjIiIGhlaWdodD0iMTI2LjI3IiBtYXNrVW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPGcgY2xhc3M9ImNscy0zNyI+CiAgICAgICAgPHJlY3QgeD0iMTE1LjU5IiB3aWR0aD0iNDUuNTgiIGhlaWdodD0iODguNyIvPgogICAgICAgIDxnIGNsYXNzPSJjbHMtOSI+CiAgICAgICAgICA8ZyBjbGFzcz0iY2xzLTM0Ij4KICAgICAgICAgICAgPGcgY2xhc3M9ImNscy01OCI+CiAgICAgICAgICAgICAgPHJlY3QgY2xhc3M9ImNscy0yNSIgeD0iODguNTIiIHk9IjEuMTEiIHdpZHRoPSI5Mi4yIiBoZWlnaHQ9Ijg2LjQ4IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMy41NyAxMTguMDkpIHJvdGF0ZSgtNDkuNTgpIi8+CiAgICAgICAgICAgIDwvZz4KICAgICAgICAgIDwvZz4KICAgICAgICA8L2c+CiAgICAgIDwvZz4KICAgIDwvbWFzaz4KICAgIDxjbGlwUGF0aCBpZD0iY2xpcHBhdGgtMjAiPgogICAgICA8cmVjdCBjbGFzcz0iY2xzLTEiIHg9IjExNS41OSIgd2lkdGg9IjM4LjA1IiBoZWlnaHQ9Ijg4LjciLz4KICAgIDwvY2xpcFBhdGg+CiAgICA8Y2xpcFBhdGggaWQ9ImNsaXBwYXRoLTIxIj4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTAxLjk3LDIzLjY4aDBjMS43OC0xLjY1LDQuNDgtMy41LDkuNTgtNS43Ny4wNC0uMDIuMDktLjA0LjEzLS4wNi0yLjA4LTQuMDctNS4xMS03LjQtOS4wNy05Ljk3LTEuMTIsNS44MS0xLjMzLDExLjA4LS42NCwxNS44MSIvPgogICAgPC9jbGlwUGF0aD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iRGVncmFkYWRvX3Npbl9ub21icmVfMzUtNCIgZGF0YS1uYW1lPSJEZWdyYWRhZG8gc2luIG5vbWJyZSAzNSIgeDE9IjQ5Ni42MSIgeTE9IjQxOS4xMSIgeDI9IjQ5Ny42MSIgeTI9IjQxOS4xMSIgZ3JhZGllbnRUcmFuc2Zvcm09InRyYW5zbGF0ZSgtNDQzMjkuNSA1Mjc0OS4wOCkgcm90YXRlKC05MCkgc2NhbGUoMTA2LjAzKSIgeGxpbms6aHJlZj0iI0RlZ3JhZGFkb19zaW5fbm9tYnJlXzM1Ii8+CiAgPC9kZWZzPgogIDxnIGlkPSJDYXBhXzEtMiIgZGF0YS1uYW1lPSJDYXBhIDEiPgogICAgPGc+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNCIgZD0iTTQ3LjQ3LDYxLjczYy0zLjc5LTMuNzktMTIuMDgtNi45NC0xOC4yNy02LjMyLDQuOTEtMi41OSw5LjEzLTMuMjksMTQuOTgtMy40NC00LjQxLTQuMzUtOS45OC00LjY2LTE0LjMtMy41Ny0xMS45NywzLjYyLTIyLjgsMTEuOTgtMjkuODgsMjUuNywxOC4yNC0xMy44OSwyNi42OS04LjAzLDM1Ljc2LDIuOTEtMS0zLjYxLTIuNDktNi4yNC00LjQ4LTcuOSwyLjk1LTEuMTksNi4zNC0xLjU0LDguMi0xLjQxLTIuODUtMi43NC00LjItMy40Mi02LjQyLTQuNiw0LjQ2LTEuNTgsMTAtMi4yOSwxNC40Mi0xLjM2WiIvPgogICAgICA8ZyBjbGFzcz0iY2xzLTIiPgogICAgICAgIDxnIGNsYXNzPSJjbHMtNDgiPgogICAgICAgICAgPHBhdGggY2xhc3M9ImNscy03IiBkPSJNMCw3NC4xYzE4LjI0LTEzLjg5LDI2LjY4LTguMDMsMzUuNzYsMi45MS0xLTMuNjEtMi40OS02LjI0LTQuNDgtNy45LDIuOTUtMS4xOSw2LjM0LTEuNTQsOC4yLTEuNDEtMi44NS0yLjc0LTQuMi0zLjQyLTYuNDItNC42MSwyLjItLjc4LDQuNjctMS4zNSw3LjEzLTEuNjFDMjQuMjgsNTguMyw4Ljk2LDYyLjY1LDAsNzQuMSIvPgogICAgICAgIDwvZz4KICAgICAgPC9nPgogICAgICA8ZyBjbGFzcz0iY2xzLTQ2Ij4KICAgICAgICA8cmVjdCBjbGFzcz0iY2xzLTU0IiB4PSIyMCIgeT0iMjkuODQiIHdpZHRoPSI4Ny43IiBoZWlnaHQ9Ijg5LjQ3IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMzQuMyA3Ni42Mykgcm90YXRlKC01MC42MykiLz4KICAgICAgPC9nPgogICAgICA8ZyBjbGFzcz0iY2xzLTEwIj4KICAgICAgICA8ZyBjbGFzcz0iY2xzLTUwIj4KICAgICAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNSIgZD0iTTI5LjIsNTUuNDFjNi4xOS0uNjIsMTQuNDgsMi41MywxOC4yNyw2LjMyLTIuMTItLjQ0LTQuNS0uNTEtNi45LS4yOSwxNy4zOCwzLjM2LDMwLjM3LDE0LjA2LDM4Ljk2LDMyLjEsMi43OC44NCw1LjQxLDEuNjEsNy45MSwyLjMsNC4yNi0xLjQzLDcuOTktMy41NSwxMS4wNS02LjEtOC4xNy0zMy4zMS00MS4zNS00OS42LTY4LjYyLTQxLjM0LDQuMzMtMS4xLDkuODktLjc4LDE0LjMsMy41Ny01Ljg1LjE2LTEwLjA3Ljg2LTE0Ljk4LDMuNDQiLz4KICAgICAgICA8L2c+CiAgICAgIDwvZz4KICAgICAgPGcgY2xhc3M9ImNscy0xMiI+CiAgICAgICAgPGcgY2xhc3M9ImNscy01MSI+CiAgICAgICAgICA8cGF0aCBjbGFzcz0iY2xzLTYiIGQ9Ik00My4yOSw4Ni40OWMyMy40MywxNi4zOCw0My44NCwxMi42OSw1NS4yMiwzLjI1LTEuMjMtNS0zLjAyLTkuNjEtNS4yNy0xMy44Mi02LjA1LDEyLjE0LTIxLjMyLDIxLjE1LTQ5Ljk1LDEwLjU3WiIvPgogICAgICAgIDwvZz4KICAgICAgPC9nPgogICAgICA8ZyBjbGFzcz0iY2xzLTM4Ij4KICAgICAgICA8cmVjdCBjbGFzcz0iY2xzLTIyIiB4PSIzNC40OSIgeT0iMjQuMDYiIHdpZHRoPSIxMTYuOTMiIGhlaWdodD0iMTE2LjgyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMzEuMTEgODkuNTkpIHJvdGF0ZSgtNDQuODYpIi8+CiAgICAgIDwvZz4KICAgICAgPGcgY2xhc3M9ImNscy0xNSI+CiAgICAgICAgPGcgY2xhc3M9ImNscy00MCI+CiAgICAgICAgICA8cGF0aCBjbGFzcz0iY2xzLTMiIGQ9Ik00My4yOSw4Ni40OWM2LjQzLDcuOTksMTQuMjIsMTYuNDUsMjYuMDMsMjEuNjQsMTcuOCw3LjMxLDM0LjM2LDYuOTgsNDgsMS42OSwxMC41OC0xMC43NiwxMi45NS0yMS44MiwxMC4zOC0zMS41OC0xNS4xOCwyNC4zMS00OC4yOSwzNi41MS04NC40MSw4LjI1Ii8+CiAgICAgICAgPC9nPgogICAgICA8L2c+CiAgICAgIDxnIGNsYXNzPSJjbHMtMTgiPgogICAgICAgIDxnIGNsYXNzPSJjbHMtMzYiPgogICAgICAgICAgPHBhdGggY2xhc3M9ImNscy02IiBkPSJNMTE3LjMyLDEwOS44MmMyNS4zLTI1LjcxLDMuNjUtNTMuMTgtMjAuMDgtNjAuMzQsMi41MywxLjYxLDQuMjksNC42LDUuMTUsOC4yOSwxOC43MSw4LjU2LDMyLjI4LDI4Ljc2LDE0LjkzLDUyLjA1Ii8+CiAgICAgICAgPC9nPgogICAgICA8L2c+CiAgICAgIDxnIGNsYXNzPSJjbHMtMzMiPgogICAgICAgIDxyZWN0IGNsYXNzPSJjbHMtMjAiIHg9IjcwLjc5IiB5PSItMTIuMTUiIHdpZHRoPSIxMDYuODYiIGhlaWdodD0iMTEzIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNi4yOSA2My40Mikgcm90YXRlKC0yNy45NikiLz4KICAgICAgPC9nPgogICAgICA8ZyBjbGFzcz0iY2xzLTU3Ij4KICAgICAgICA8ZyBjbGFzcz0iY2xzLTQzIj4KICAgICAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMyIgZD0iTTEzNC42NCw2MS45YzcuMjMsNC4zMywxMS44LDE2Ljk4LDkuMTYsMjYuOEMxNjEuMTcsNjMuMTUsMTU3Ljc2LDIzLjkyLDExNS41OSwwYzEzLjkxLDEzLjc1LDIyLjYyLDM2LjE3LDIwLjA2LDU2LjM2LDIuMSwxLjU5LDMuOTgsMy41OCw1LjUyLDYuMDItMS44OS0xLjExLTQuMTUtMS41NC02LjI0LTEuNzEtLjA5LjQxLS4xOC44Mi0uMjgsMS4yNFoiLz4KICAgICAgICA8L2c+CiAgICAgIDwvZz4KICAgICAgPHBhdGggY2xhc3M9ImNscy00IiBkPSJNMTQzLjgsODguN2MzLjA0LTExLjI5LTMuNDctMjYuMzQtMTIuNTctMjguMTUsMi43NCwwLDYuODUsMCw5LjkzLDEuODItNS42NC04LjkzLTE1Ljg0LTExLjkxLTI0LjY4LTEwLjc2LDMuNDUtMS41LDQuMTItNC4wNiwxMC41LTMuMzUtOC45OC04LjE0LTE4LjgtMS45My0yOS43Mi0yLjg2LTYuNTctLjQzLTkuOS0yLjM3LTkuOTktNS44LTEuNywzLjUzLjYyLDYuOTUsOC42OCw5LjUxLjQyLjA3Ljg1LjIsMS4yOS4zNywyMy43Myw3LjE2LDQ1LjM4LDM0LjYyLDIwLjA4LDYwLjM0LDExLjAyLTQuMjgsMjAuMTQtMTEuNzksMjYuNDgtMjEuMTJaIi8+CiAgICAgIDxnIGNsYXNzPSJjbHMtNDQiPgogICAgICAgIDxyZWN0IGNsYXNzPSJjbHMtMjEiIHg9Ijk4LjE4IiB5PSI2LjM2IiB3aWR0aD0iMTYuNTkiIGhlaWdodD0iMTguODQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUuMDMgNTEuNzcpIHJvdGF0ZSgtMjcuOTYpIi8+CiAgICAgIDwvZz4KICAgIDwvZz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMTkiIGQ9Ik0xNzEuODcsMTEwLjc3bC00LjQ0LTM2LjU3Yy0uMjctMi4yLjc4LTMuNTUsMi45OC0zLjgybDI1Ljc2LTMuMTJjMi4yMS0uMjcsMy42Mi43OCwzLjg5LDIuOThsLjQ4LDMuOTRjLjI2LDIuMi0uODYsMy41NS0zLjA2LDMuODNsLTE1Ljg4LDEuOTMuODQsNi45NCwxMC45NS0xLjMzYzIuMjctLjI4LDMuNjEuNzgsMy44OCwyLjk4bC4zOSwzLjIxYy4yNywyLjI3LS43OCwzLjYxLTMuMDUsMy44OWwtMTAuOTQsMS4zMywxLjQ4LDEyLjIxYy4yNywyLjItLjc4LDMuNTUtMi45OCwzLjgybC02LjQ3Ljc5Yy0yLjIxLjI3LTMuNTUtLjc5LTMuODItMi45OSIvPgogICAgPHBhdGggY2xhc3M9ImNscy0xOSIgZD0iTTIwMS4xMiw4OC40NGMtLjc4LTEyLjk1LDkuMS0yMy4yNiwyMi45OS0yNC4wOSwxMy44OS0uODQsMjQuOTUsOC4xOSwyNS43MywyMS4xNC43OCwxMi44OC05LjEsMjMuMjUtMjIuOTksMjQuMDktMTMuODkuODQtMjQuOTUtOC4xOC0yNS43NC0yMS4xNE0yMzYuMTUsODYuMzFjLS4zNy02LjE3LTUuNC0xMC4yNS0xMS4zMS05Ljg5LTUuOTEuMzYtMTAuNCw1LjAxLTEwLjAzLDExLjE5LjM3LDYuMTcsNS40LDEwLjI1LDExLjMxLDkuODksNS45LS4zNiwxMC40LTUuMDEsMTAuMDMtMTEuMTgiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMTkiIGQ9Ik0yODguMTMsMTA3LjYxbC05LjYxLS4wM2MtMi4yOS0uMDEtMy4wOS0xLjA5LTQuNTctMy40NGwtNS4zNS04Ljg5LTUuNzQsOC44NmMtMS40OSwyLjI3LTIuMywzLjQyLTQuNTIsMy40MWwtOS4xNS0uMDNjLTIuMjgtLjAxLTMuNDMtMS4wOS0xLjk0LTMuMWwxMy41MS0xOC44NS0xMi42NS0xOC42NmMtMS40LTIuMDktLjMyLTMuMDksMS45Ni0zLjA5bDkuNjguMDRjMi4yMiwwLDMuMDIsMS4wOCw0LjQ5LDMuNDRsNC43NSw3Ljc0LDUtNy43MWMxLjU1LTIuNDIsMi4zNi0zLjQyLDQuNTgtMy40Mmw5LjA4LjAzYzIuMzUsMCwzLjQ5LDEuMDksMS45MywzLjFsLTEyLjgyLDE3LjkxLDEzLjMxLDE5LjYxYzEuNDgsMi4wOC4zMywzLjA5LTEuOTUsMy4wOCIvPgogICAgPHBhdGggY2xhc3M9ImNscy0xOSIgZD0iTTMwOC44NSwxMDAuODhjLS4zMSw1LjI5LTQuNTYsOS41Mi03LjM4LDkuMzYtMS45OS0uMTEtNC4yNi0xLjU0LTQuMTMtMy44OS4yOS01LjA2LDQuNDItOS4xNyw3LjcxLTguOTksMS40MS4wOCwyLjc5Ljc1LDMuNTMsMi4wOS4yMi4zNy4zMS44NC4yNywxLjQzTTMwNC43Nyw5OC4wNWMtMi40OC4wOS00LjYxLDIuMjEtNS41OCw0LjYyLDEuMTQtMS40NywzLjUxLTMuNjgsNS41OC00LjYyIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTgiIGQ9Ik0yMDMuNDQsNjEuNGMuNDUsMi43MSwxLjQxLDYuMiwzLjU3LDYuNTIuNi4wOSwxLjM5LjI1LDEuNTEuOTkuMTYuOTQtMS40OCwyLjA3LTMuNjMsMi40My0zLjgzLjYzLTguNy0uOTYtMTAuMDMtOS0xLjU3LTkuNTItLjY2LTIxLjk3LDIuNjctMzIuMDItLjA5LjAyLS4yOS41My0uODEsMS40Ny0zLjc3LDYuNzctNywxOC4wNi05LjI3LDI2Ljk3bC0uMTguNjEtLjU2LjA5Yy0zLjk4LjI4LTUuNTMtMi42NC02LjE2LTYuNDYtMS40LTguNTEuNC0xNS4wNCwxLjcxLTIyLjE4LTQuNTQsMTEuOTktOC41NywyNy42My0xMS44LDQwLjA3LjA0LjE5LS4wMS40OC0uMTcuN2wtLjY5LjRjLTMuMTIuMzItNS43My01LjAxLTYuMDUtNi45Ny0xLjE5LTcuMTkuOC0yMi40LDItMjkuMTMsMS4zLTcuMjIsMS42NS0xMi42NSw0LjY2LTE5LjM5LTcuMiw1LjIzLTEzLjc4LDE4Ljc5LTEyLjc5LDI0Ljc3LjE4LDEuMTIuNTIsMi4wMywxLjI5LDIuNTcuMDcuNDctLjM0LjgzLS41My44Ni0uMS4wMi0uMjEtLjA2LS4zMi0uMTQtLjEuMDItLjE3LjEyLS4xNi4yMi0uMDEtLjA5LTgtLjIxLTguODctNS40NS0xLjIzLTcuNDcsMTEuNjctMjUuMjYsMjEuOTUtMjYuOTYsMi4wNi0uMzQsNy40NC0uMjcsNy42NC45NC0uMTgsMS43Ni0uODQsMy4wMi0zLjUzLDguODRsLjg4LTEuNjhjMi43Ni01LjM1LDMuMDktNi44NSwzLjE4LTYuODYtLjEuMDIuNzYuNTUuOSwxLjM5LjAzLjc2LS43Nyw0LjA2LTEuNDQsNS44LTIuNDksNi4zNi0zLjM4LDEyLjY1LTUuNDQsMjIuMjEuNC0xLjAzLjcyLTIuMDQsMS4wMi0zLjE0LDIuMzEtNS4xOCw4LjA4LTI0Ljg1LDEyLjU3LTI1LjYsMS45Ni0uMzMsNi4yNiwxLjk0LDYuNjcsNC4zNy4wNS4yOC4xMS42NS0uMDQuOTYtMS43Niw2LjczLTIuMzMsMTEuNDMtMy43MywxOC42NiwyLjY0LTcuMjUsNS40LTEzLjE4LDguOTMtMTkuMTQuMTQtLjMyLjQtLjQ1Ljc4LS41MiwyLjcxLS40NSw2LjksMi4yMiw3LjI3LDQuNDYuMDUuMjgtLjAxLjQ4LS4wNi43OC0xLjcxLDUuOTUtMi4xOSwxMC41NC0yLjgxLDE2LjY4LS43Miw2LjY1LTEuMTUsMTQuNS0uMTEsMjAuODVNMTUwLjg1LDM4LjhjLS4zMy0xLjk2LS4yNC00LjI4LjM2LTcuMDctLjkzLDMuMDQtMS4zLDUuNDktMSw3LjI3LjIyLDEuMzEuNzUsMi4xOCwxLjcxLDIuNzktLjUzLS44Ny0uODgtMS44Ny0xLjA2LTIuOTlNMTY4Ljc3LDI1Ljk1Yy0zLjQ3LDE0Ljk3LTQuOTIsMjYuNTQtNC4yMSwzNC44Ny4xOC04Ljc3LDEuNjEtMjAuNDMsNC4yMS0zNC44N00xNzcuNzQsMzQuMjZjLjkyLTIuNTYsMy45Mi0xMS42OSw1LjMzLTExLjkyLTIuMjQuMzctMTAuNzMsMjcuNC0xMC41NiwyOC40My4yOC0uMDUsNC4yMi0xMy45NSw1LjI0LTE2LjUxTTE4Mi43NCwyNC45OWMtLjE5LjAzLTYuODcsMTIuNDYtNy4yMiwxOS42MiwyLjA5LTYuNDgsNC4xOC0xMi45OCw2LjI2LTE3LjI2LDEuMDktMi4xLjk2LTIuMzYuOTYtMi4zNk0xOTcuOTQsMjcuNTZjLTEuMjIuMi01LjY1LDEwLjU0LTguMDksMTkuNTgtMi4zNCw4LjQ1LTIuNTgsOC42OC0yLjU1LDguOTcuMDktLjAyLjMtLjUzLjU5LTEuNjQsMy4yOS0xMi4wNiw2LjAxLTE5LjQyLDkuNC0yNS41NS4zNy0uNzMuNDItMS4wMy42NS0xLjM1TTIwMi42MSw2MS42M2MtLjgyLTQuOTUtLjgtMTIuNDQuMTItMjIuNDgtMS4zNSw5LjgyLTEuNjcsMTcuMTctLjg4LDIxLjk0LjQ1LDIuNzEsMS4zNSw0LjY3LDIuNDksNS43My0uNzYtMS4xMy0xLjMzLTIuODUtMS43My01LjE5Ii8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTgiIGQ9Ik0yMzQuNTcsMzkuMzZjLjE5LS4wMS4zLjE2LjMyLjM1LjA2LjU3LS4yMywxLjU1LS43NywyLjg0bC0uOTUsMi4wOWMtMy4yNiw3LjcyLTcuMTUsMTYuNzUtMTQuODgsMTcuNDgtNi4xMy41OS0xMC45Ny0zLjMzLTExLjQtNy43Ni0uODYtOS4xNCw2LjY3LTI0Ljk4LDE0Ljc3LTI1Ljc1LDMuNDgtLjMzLDYuNTgsMi4yMyw2Ljg4LDUuMzQuNjEsNi4zMi02LjgsMTUuNDgtMTIuNDUsMTYuMDMtLjU3LjA1LTEuMDUsMC0xLjUzLS4xNC0uMTEuODYtLjIxLDEuODMtLjEzLDIuNjcuMjQsMi40NSwxLjQ4LDQuNTIsNC44Nyw0LjIsNi4xMy0uNTgsMTAuMTEtMTIuNjYsMTIuNDQtMTUuMTcsMS40OC0xLjQ3LDIuMzctMi4xMiwyLjg0LTIuMTdNMjE1LjQ5LDMzLjY2Yy00LjIzLDQuNTktNS45NSw5LjUxLTUuOCwxMS4xMS4xOS0uMDIuMzgtMS45NC45OC0yLjY2Ljg2LTEuOTgsNC44Ni03Ljg4LDQuODItOC40NU0yMTguMTYsMzMuNzljLS4xOS4wMS00Ljk3LDUuOC00Ljc4LDcuNzguMzkuMDYsNC43OC03LjY4LDQuNzgtNy43OE0yMjIuMDUsMzQuNzVjLTIuNTQuMjQtNi44MywxMS4yMS03LjA2LDEyLjc1LjIuMDguNDkuMDUuNjcuMDMsNC40My0uNDIsNy40OS05LjE3LDcuMjQtMTEuODEtLjA0LS4zOC0uMTUtLjU2LS4yNi0uNzQtLjItLjE3LS40LS4yNS0uNTktLjIzTTIyMy42LDM4LjAzYy0uODcsMy43OS0yLjU4LDYuOC01LjEyLDkuMTQsMi45Ny0xLjgsNC41Ny00LjksNS4xMi05LjE0Ii8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTgiIGQ9Ik0yNjcuMzQsMzcuNzNjLjI5LS4wMi40OC4xNy40OS40NS4wMi4zOC0uMjMsMS4wNi0uNjYsMi4wM2wtLjg2LDEuODRjLTMuMTgsNi42LTguMjUsMTcuMzgtMTMuNTUsMTcuNjQtMy4wMy4xNS01LjcxLTIuMzctNi4yNC03LjQ3LTIuNzQsNC4wMi02LjYzLDgtMTAuMjIsOC4xOC01LjQ4LjI3LTUuOTktOC4xNS01Ljk5LTguMDUtLjU2LTExLjM1LDYuNjYtMjQuNywxMy4zOC0yNS4wMywyLjE3LS4xLDQuMjEuNzUsNS44MSwyLjQ3LDMuNjktMTMuNzQsNy44My0yMi4xOSw5LjA2LTIyLjI2LDEuNzktLjA5LDQuMDIsMi42NSw0LjE3LDUuNzcuMDQuODUtLjAyLDEuNzEtLjM1LDIuNThsLS40OSwxLjQ0Yy0zLjM1LDkuMDgtOS43OSwyNi42NS05LjMzLDM2LjAyLjA0Ljc2LjE3LDEuNTEuMywyLjE3LDUuMTgtMi43Myw4LjMyLTEyLjA3LDExLjU3LTE1LjU1LDEuMTctMS4yOSwyLjM2LTIuMiwyLjkyLTIuMjNNMjQyLjg0LDI5LjA3Yy0zLjA4LDEuMS01LjU5LDMuOTctNy41NCw4LjcyLDIuMDktMy43MSw0LjYxLTYuNTgsNy41NC04LjcyTTI0Ni42OCwzNC4xYy0uMDUtMS4wNC0uMTYtMS4zMi0uNjMtMS4yOS0yLjkzLjE0LTkuNTgsMTkuMTQtOS4zOCwyMy4zMS4wMi40Ny4xMy43NS4zMi43NS41Ny0uMDMsNi4zNS02LDkuNjYtMTEuOTVsLS4wMi0uNDdjLS4zOS0uMTctMS4wOC0uNzktMS4xMi0xLjQ2LS4wMS0uMTkuMDctLjM4LjE2LS41OC42Ny0xLjc0LDEuMTItNi4xMiwxLjAxLTguM00yNDYuOTcsNDUuNTZjLTEuNTYsMy4wMi01LjM4LDguMzItNS4xOSw4LjMxLDAsMCwxLjcxLTEuNzksMi42OS0zLjA3LDEuMDYtMS42NiwxLjkzLTMuNDEsMi41LTUuMjRNMjU2LjEyLDI5LjM3Yy0zLjM4LDguMjMtNS4wMywxNS4yMy00Ljg1LDIwLjkxLjk3LTcuMTYsMi41NC0xNC4wNiw0Ljg1LTIwLjkxIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTgiIGQ9Ik0yNzkuNjUsMzguMTRjLjI4LDAsLjQ3LjE4LjQ4LjQ3LjAyLDEuNjEtOS41MywyMC43Ni0xNS4zLDIwLjgyLTQuMjYuMDUtNi4wMS0zLjcyLTYuMDYtNy43LS4wNy02LjM1LDMuMzMtMTUuNDgsNy4yLTI0LjQyLjE5LS40OC44NS0uNzcsMS42LS43NywyLjE4LS4wMyw1LjUyLDEuNzQsNS41NSw0LjM4LDAsLjU3LS4wOSwxLjE0LS40NSwxLjgtNC4zNiw4LjEtNy40OSwxNi42Ni03LjQyLDIyLjI1LDQuNzktMi45OSw4LjExLTExLjU1LDExLjM4LTE0LjgsMS4yMy0xLjA2LDIuMzUtMi4wMiwzLjAyLTIuMDNNMjY5LjIyLDM3LjIxYy0xLjQyLjAyLTQuOTksMTAuOTUtNS4wNSwxNC4zNiwwLC42NiwwLC45NS4xMS45NC4xLDAsLjE4LS41Ny4yNy0xLjIzLjI1LTIuODUsNC40OC0xNC4yNiw0LjY3LTE0LjA3TTI3My42MywyNC43NmMtMS4zMy4wMi0zLjk5LTEuNTYtNC4wMS0zLjA3LS4wMi0xLjYxLDIuNTUtOS4xMiw0LjM1LTkuMTUsMS43MS0uMDIsNS45LDIuNDksNS45MiwzLjgyLDAsLjEsMCwuMTktLjA5LjI5LTEuOTcsMi4yOS0zLjA4LDQuMi01LjQsNy44My0uMTguMTktLjM3LjI5LS43NS4yOU0yNzEuMDIsMjAuMzRjLjU3LDAsLjg0LTEuNDMuODQtMS4zNC4zNywwLDIuMTMtNC4wOSwyLjEzLTQuNTctLjQ3LjAxLTIuODgsNC45Ni0yLjg4LDUuNDMsMCwuMS0uMDkuMjktLjA5LjQ3Ii8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTgiIGQ9Ik0zMTAuMjIsMzkuMDdjLjI4LDAsLjQ3LjIuNDUuNDgtLjAyLjY2LTguMjQsMTYuODMtMTIuNCwyMC4wMi0uODcuNjQtMS44My44LTIuNTguNzgtLjU2LS4wMi0xLjE0LS4xMy0xLjctLjMzbC0uMzctLjJjLTIuNTQtLjgzLTMuNzktMy4xNC00LjE5LTUuOTktMi4zNSwyLjU5LTUuNzUsNS42Mi05LjE3LDUuOS00LjgzLS4xNC02LjM2LTYuMDUtNi4yOS04Ljg5LjMxLTEwLjg5LDguMjgtMjQuNjksMTUuODYtMjQuNDcsMy4zMS4wOSw3LjIyLDIuNjYsNy43Myw3LjgsMS42OS43MSw0LjIsMi42Nyw0LjEzLDQuNjYsMCwuMjgtLjExLjY2LS4yMi45NC0yLjYsNC44Ni00Ljc1LDEwLjc2LTQuODgsMTUuNDksNC4yNi0zLjM4LDcuMzMtMTEuMzUsMTAuNTQtMTQuMjksMS4yNi0xLjExLDIuNTItMS45MiwzLjA5LTEuOU0yODUuNjQsMjkuOTRjLTIuMTMsMS44NC01LjY1LDUuMzQtNi4wNCw5LjEyLjEtLjEuOC0xLjc4LDEuMS0yLjI1LDEtMS42OCw0LjQ2LTYuODgsNC45My02Ljg3TTI5Mi4xNywzMy44M2MuMDMtMS4wNC0uMDYtMS4zMy0uNTMtMS4zNC0yLjk0LS4wOC0xMC44NCwxNy45OC0xMC45NCwyMS42Ny0uMDEuMzguMDguNjcuMjcuNjcsMS4xNC4wMywxMC4zLTkuMDksMTAuMzUtMTAuNy0uMzctLjItMS4wMi0uODgtMS0xLjU1LjAxLS4xOS4xLS4zNy4yMS0uNTYuOC0xLjY4LDEuNTktNi4wMSwxLjY1LTguMTlNMjg3LjAzLDMxLjMxYy0uMiwwLTIuMzIsMS43My0zLjMsMi45NCwwLC4xOS0yLjE3LDMuMDYtMS44OCwzLjA3LS4zOS0uMDEsMi4zNC0yLjQ5LDQuOC01LjY0LjI5LS4yOC4zOS0uMzcuMzktLjM3TTI5Ny41MSwzOS4xOWMuMTEtLjE5LjExLS4yOC4xMS0uMjgtLjA5LDAtLjU4LjI3LS43OSwxLjIxLDAsMC0zLjM3LDEyLjEzLTMuMjksMTIuNTEuNDItMS42LDEuNzUtNS4xNiwyLjM5LTcuNzkuODMtMi40NCwxLjU2LTQuODgsMS41OC01LjY0Ii8+CiAgPC9nPgo8L3N2Zz4=" alt="MediaFox" class="logo-img">
+      <div class="brand-sub">Where Media Meets Impact</div>
+    </div>
+    <div class="brief-title-block">
+      <h2>BRIEF <span>CREATIVO</span></h2>
+      <div class="brief-sub-label">Solicitud de proyecto</div>
+      <div class="brief-id-badge">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span id="briefIdDisplay"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="actions-bar no-print">
+    <button class="btn btn-o" onclick="submitBrief()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
+      Enviar Brief
+    </button>
+    <button class="btn btn-g" onclick="window.print()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Imprimir
+    </button>
+    <button class="btn btn-g" onclick="toggleAll(true)">↓ Expandir</button>
+    <button class="btn btn-g" onclick="toggleAll(false)">↑ Colapsar</button>
+    <div style="flex:1"></div>
+    <span class="progress-label" id="progressLabel">0% completado</span>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <!-- FORM -->
+  <form id="briefForm" class="brief-container" onsubmit="return false">
+
+    <!-- 01 EL CLIENTE -->
+    <div class="section open" id="s1">
+      <div class="section-header" onclick="toggleSection('s1')">
+        <div class="section-number">01</div>
+        <div class="section-title">EL CLIENTE</div>
+        <div class="section-check" id="chk1"></div>
+        <div class="section-arrow">&#9660;</div>
+      </div>
+      <div class="section-body">
+        <div class="client-grid">
+          <div class="cg-label">Fecha</div>
+          <div class="cg-value"><input type="date" id="f_fecha"></div>
+          <div class="cg-label">Cliente <span class="req">*</span></div>
+          <div class="cg-value"><input type="text" id="f_cliente" placeholder="Nombre del cliente o empresa" oninput="updateProgress()"></div>
+          <div class="cg-label">Producto / Campaña <span class="req">*</span></div>
+          <div class="cg-value"><input type="text" id="f_producto_campana" placeholder="Nombre del producto o campaña" oninput="updateProgress()"></div>
+          <div class="cg-label">Unidad MediaFox</div>
+          <div class="cg-value">
+            <select id="f_unidad">
+              <option value="">El equipo lo asignará...</option>
+              <option>Creative — Branding & Campañas</option>
+              <option>Studio — Video & Contenido</option>
+              <option>Social — Digital & Performance</option>
+              <option>Sports — Cobertura Deportiva</option>
+              <option>XP — Experiencias & BTL</option>
+              <option>AI — Consultoría IA</option>
+            </select>
+          </div>
+          <div class="cg-label">Tipología</div>
+          <div class="cg-value">
+            <select id="f_tipologia">
+              <option value="">Seleccionar...</option>
+              <option>Lanzamiento</option>
+              <option>Campaña táctica</option>
+              <option>Mantenimiento / Always-on</option>
+              <option>Rebranding</option>
+              <option>Producción audiovisual</option>
+              <option>Activación / BTL</option>
+              <option>Social media</option>
+              <option>Performance / Pauta</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 OBJETIVO DE NEGOCIO -->
+    <div class="section open" id="s2">
+      <div class="section-header" onclick="toggleSection('s2')">
+        <div class="section-number">02</div>
+        <div class="section-title">OBJETIVO DE NEGOCIO <span class="section-optional">Opcional</span></div>
+        <div class="section-check" id="chk2"></div>
+        <div class="section-arrow">&#9660;</div>
+      </div>
+      <div class="section-body">
+        <div class="field-group">
+          <label class="field-label">Objetivo general</label>
+          <div class="field-helper">El objetivo que tiene impacto directo en el negocio del cliente.</div>
+          <div class="field-value"><textarea id="f_obj_negocio" placeholder="Ej: Incrementar en un 20% las descargas de la app durante Q2 2026..." oninput="updateProgress()"></textarea></div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Objetivo de campaña</label>
+          <div class="field-value"><textarea class="sm" id="f_obj_campana" placeholder="Objetivo específico de esta solicitud..."></textarea></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 EL PRODUCTO -->
+    <div class="section" id="s3">
+      <div class="section-header" onclick="toggleSection('s3')">
+        <div class="section-number">03</div>
+        <div class="section-title">EL PRODUCTO <span class="section-optional">Opcional</span></div>
+        <div class="section-check" id="chk3"></div>
+        <div class="section-arrow">&#9660;</div>
+      </div>
+      <div class="section-body">
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Producto o servicio</label>
+            <div class="field-value"><input type="text" id="f_producto" placeholder="Nombre del producto"></div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Plataforma / sombrilla</label>
+            <div class="field-helper">Concepto sombrilla de la campaña si existe.</div>
+            <div class="field-value"><input type="text" id="f_plataforma" placeholder="Ej: 'Juntos es mejor'..."></div>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Beneficios del producto</label>
+          <div class="field-helper">¿Qué hace este producto por las personas? Racionales y emocionales.</div>
+          <div class="field-value"><textarea class="lg" id="f_beneficios" placeholder="• Beneficio racional 1:&#10;• Beneficio emocional:"></textarea></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 OBJETIVO DE COMUNICACIÓN -->
+    <div class="section" id="s4">
+      <div class="section-header" onclick="toggleSection('s4')">
+        <div class="section-number">04</div>
+        <div class="section-title">OBJETIVO DE COMUNICACIÓN <span class="section-optional">Opcional</span></div>
+        <div class="section-check" id="chk4"></div>
+        <div class="section-arrow">&#9660;</div>
+      </div>
+      <div class="section-body">
+        <div class="field-group">
+          <label class="field-label">¿Qué queremos que la gente haga o piense?</label>
+          <div class="field-value"><textarea id="f_obj_comunicacion" placeholder="Aquello que queremos que la audiencia haga, sienta o piense después de ver la campaña..."></textarea></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05 CONTEXTO -->
+    <div class="section" id="s5">
+      <div class="section-header" onclick="toggleSection('s5')">
+        <div class="section-number">05</div>
+        <div class="section-title">CONTEXTO & ANTECEDENTES <span class="section-optional">Opcional</span></div>
+        <div class="section-check" id="chk5"></div>
+        <div class="section-arrow">&#9660;</div>
+      </div>
+      <div class="section-body">
+        <div class="field-group">
+          <label class="field-label">Situación actual y problema a resolver</label>
+          <div class="field-helper">Contexto del mercado, competencia, qué ha pasado antes, por qué se necesita esta comunicación.</div>
+          <div class="field-value"><textarea class="lg" id="f_antecedentes" placeholder="Describir la situación actual del producto, marca o campaña..."></textarea></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 06 LA HISTORIA -->
+    <div class="section open" id="s6">
+      <div class="section-header" onclick="toggleSection('s6')">
+        <div class="section-number">06</div>
+        <div class="section-title">LA HISTORIA QUE VAMOS A CONTAR</div>
+        <div class="section-check" id="chk6"></div>
+        <div class="section-arrow">&#9660;</div>
+      </div>
+      <div class="section-body">
+        <div class="field-group">
+          <label class="field-label">Solicitud puntual a MediaFox <span class="req">*</span></label>
+          <div class="field-helper">¿Qué necesitas que produzcamos? Sé específico: tipo de pieza, formato, propósito.</div>
+          <div class="field-value"><textarea id="f_solicitud" placeholder="Ej: Diseño de campaña con 10 piezas para feed, 5 stories animadas y 1 video de 30 seg..." oninput="updateProgress()"></textarea></div>
+        </div>
+        <div class="field-divider"></div>
+        <div class="field-group">
+          <label class="field-label">Mensaje único</label>
+          <div class="field-helper">El ÚNICO mensaje que debe quedarle a la audiencia después de ver la campaña.</div>
+          <div class="field-value"><textarea class="sm" id="f_mensaje" placeholder="Una frase clara, memorable y directa..."></textarea></div>
+        </div>
+        <div class="field-divider"></div>
+        <div class="field-group">
+          <label class="field-label">Tono de comunicación</label>
+          <div class="field-helper">Selecciona los atributos de voz de la marca.</div>
+          <div class="tone-wrap" id="toneGrid">
+            <div class="tone" onclick="toggleTone(this)">Cercano</div>
+            <div class="tone" onclick="toggleTone(this)">Confiable</div>
+            <div class="tone" onclick="toggleTone(this)">Moderno</div>
+            <div class="tone" onclick="toggleTone(this)">Audaz</div>
+            <div class="tone" onclick="toggleTone(this)">Aspiracional</div>
+            <div class="tone" onclick="toggleTone(this)">Invitacional</div>
+            <div class="tone" onclick="toggleTone(this)">Positivo</div>
+            <div class="tone" onclick="toggleTone(this)">Premium</div>
+            <div class="tone" onclick="toggleTone(this)">Deportivo</div>
+            <div class="tone" onclick="toggleTone(this)">Juvenil</div>
+            <div class="tone" onclick="toggleTone(this)">Corporativo</div>
+            <div class="tone" onclick="toggleTone(this)">Disruptivo</div>
+            <div class="tone" onclick="toggleTone(this)">Emocional</div>
+            <div class="tone" onclick="toggleTone(this)">Informativo</div>
+          </div>
+          <div class="add-row">
+            <input type="text" placeholder="Agregar otro tono..." id="customTone" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomTone()}">
+            <button type="button" class="btn btn-g" onclick="addCustomTone()">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 07 AUDIENCIA -->
+    <div class="section" id="s7">
+      <div class="section-header" onclick="toggleSection('s7')">
+        <div class="section-number">07</div>
+        <div class="section-title">AUDIENCIA <span class="section-optional">Opcional</span></div>
+        <div class="section-check" id="chk7"></div>
+        <div class="section-arrow">&#9660;</div>
+      </div>
+      <div class="section-body">
+        <div class="field-group">
+          <label class="field-label">Grupo objetivo</label>
+          <div class="field-helper">Demografía, psicografía, comportamiento, intereses.</div>
+          <div class="field-value"><textarea id="f_audiencia" placeholder="Ej: Hombres y mujeres 25-45 años, NSE medio-alto, Cali y Valle..."></textarea></div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Datos de comportamiento</label>
+          <div class="field-value"><textarea class="sm" id="f_datos" placeholder="Insights sobre cómo consume contenido esta audiencia..."></textarea></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 08 OBJETIVOS MKT -->
+    <div class="section" id="s8">
+      <div class="section-header" onclick="toggleSection('s8')">
+        <div class="section-number">08</div>
+        <div class="section-title">OBJETIVOS DE MARKETING <span class="section-optional">Opcional</span></div>
+        <div class="section-check" id="chk8"></div>
+        <div class="section-arrow">&#9660;</div>
+      </div>
+      <div class="section-body">
+        <div class="field-group">
+          <label class="field-label">Objetivos medibles (formato S.M.A.R.T.)</label>
+          <div class="field-helper">Ventas, uso, tráfico, awareness, alcance, posicionamiento, lanzamiento.</div>
+          <div class="field-value"><textarea class="lg" id="f_obj_mkt" placeholder="Objetivo 1: Incrementar en un X% el [métrica] antes de [fecha]...&#10;Objetivo 2: Alcanzar [número] de [acción]..."></textarea></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 09 TIMING & CANALES -->
+    <div class="section open" id="s9">
+      <div class="section-header" onclick="toggleSection('s9')">
+        <div class="section-number">09</div>
+        <div class="section-title">TIMING, URGENCIA & CANALES</div>
+        <div class="section-check" id="chk9"></div>
+        <div class="section-arrow">&#9660;</div>
+      </div>
+      <div class="section-body">
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">¿Para cuándo la necesitas? <span class="req">*</span></label>
+            <div class="field-helper">Fecha límite que requieres del equipo MediaFox.</div>
+            <div class="field-value"><input type="date" id="f_fecha_entrega" oninput="updateProgress()"></div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Fechas clave del proyecto</label>
+            <div class="field-helper">Salida al aire, revisiones, presentaciones internas.</div>
+            <div class="field-value"><textarea class="sm" id="f_fechas" placeholder="Salida al aire:&#10;Revisión stakeholders:"></textarea></div>
+          </div>
+        </div>
+        <div class="field-divider"></div>
+        <div class="field-group">
+          <label class="field-label">Nivel de urgencia</label>
+          <div class="field-helper">Indica la prioridad real de este proyecto para el equipo MediaFox.</div>
+          <div class="urgency-grid">
+            <div class="urg-option" data-val="critica" onclick="selectUrgency(this)">
+              <div class="urg-icon">🔴</div>
+              <div class="urg-label">Crítica</div>
+              <div class="urg-desc">&lt; 24 hrs</div>
+            </div>
+            <div class="urg-option" data-val="alta" onclick="selectUrgency(this)">
+              <div class="urg-icon">🟠</div>
+              <div class="urg-label">Alta</div>
+              <div class="urg-desc">1–3 días</div>
+            </div>
+            <div class="urg-option selected" data-val="media" onclick="selectUrgency(this)">
+              <div class="urg-icon">🟡</div>
+              <div class="urg-label">Media</div>
+              <div class="urg-desc">3–7 días</div>
+            </div>
+            <div class="urg-option" data-val="normal" onclick="selectUrgency(this)">
+              <div class="urg-icon">🟢</div>
+              <div class="urg-label">Normal</div>
+              <div class="urg-desc">+7 días</div>
+            </div>
+          </div>
+        </div>
+        <div class="field-divider"></div>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Puntos de contacto y canales</label>
+            <div class="field-value"><textarea class="sm" id="f_puntos" placeholder="Instagram Feed, Stories, TikTok, YouTube, WhatsApp..."></textarea></div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">¿Incluye activación BTL?</label>
+            <div class="field-value">
+              <select id="f_btl">
+                <option value="">Seleccionar...</option>
+                <option>Sí — incluye activación física</option>
+                <option>No — solo digital</option>
+                <option>Por definir</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10 ENTREGABLES -->
+    <div class="section open" id="s10">
+      <div class="section-header" onclick="toggleSection('s10')">
+        <div class="section-number">10</div>
+        <div class="section-title">ENTREGABLES & PRESUPUESTO</div>
+        <div class="section-check" id="chk10"></div>
+        <div class="section-arrow">&#9660;</div>
+      </div>
+      <div class="section-body">
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Presupuesto disponible</label>
+            <div class="field-value"><input type="text" id="f_presupuesto" placeholder="Monto (COP / USD)"></div>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Incluye</label>
+            <div class="field-value">
+              <select id="f_pres_incluye">
+                <option value="">Seleccionar...</option>
+                <option>Solo producción</option>
+                <option>Producción + pauta</option>
+                <option>Todo incluido</option>
+                <option>Por definir</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="field-divider"></div>
+        <div class="field-group">
+          <label class="field-label">Entregables requeridos</label>
+          <div class="field-helper">Agrega cada pieza. Incluye formato y dimensiones si los conoces.</div>
+          <div id="entregablesList" class="tags-grid"></div>
+          <div class="add-row">
+            <input type="text" placeholder="Ej: Carrusel feed 1080x1080, Video 30s 16:9..." id="newEntregable" onkeydown="if(event.key==='Enter'){event.preventDefault();addEntregable()}">
+            <button type="button" class="btn btn-g" onclick="addEntregable()">+ Agregar</button>
+          </div>
+        </div>
+        <div class="field-divider"></div>
+        <div class="field-group">
+          <label class="field-label">Activos digitales & referencias</label>
+          <div class="field-helper">Sube archivos o comparte un link de Google Drive / Dropbox con los assets.</div>
+          <div class="assets-area">
+            <div class="assets-tabs">
+              <div class="at act" onclick="switchAssetTab('upload',this)">⬆ Subir archivos</div>
+              <div class="at" onclick="switchAssetTab('drive',this)">🔗 Google Drive / Link</div>
+            </div>
+            <div class="assets-panel act" id="panel-upload">
+              <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()" ondragover="handleDragOver(event)" ondrop="handleDrop(event)" ondragleave="this.classList.remove('over')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                <div class="dz-title">Arrastra o haz clic para subir</div>
+                <div class="dz-sub">PNG, JPG, PDF, AI, PSD, MP4, ZIP — Máx 20MB por archivo</div>
+              </div>
+              <input type="file" id="fileInput" multiple accept=".png,.jpg,.jpeg,.pdf,.ai,.psd,.mp4,.zip,.svg,.gif" style="display:none" onchange="handleFiles(this.files)">
+              <div class="file-list" id="fileList"></div>
+            </div>
+            <div class="assets-panel" id="panel-drive">
+              <div class="field-value" style="margin-bottom:8px">
+                <input type="url" id="f_gdrive" placeholder="https://drive.google.com/... o cualquier link con los assets">
+              </div>
+              <div class="drive-hint">
+                💡 <strong>Tip:</strong> Comparte la carpeta como "Cualquier persona con el enlace puede ver" en Google Drive.
+                También puedes pegar links de Dropbox, WeTransfer, Figma o Pinterest.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="field-divider"></div>
+        <div class="field-group">
+          <label class="field-label">Lineamientos legales</label>
+          <div class="field-helper">Disclaimers, textos obligatorios, regulaciones que deben aparecer en las piezas.</div>
+          <div class="field-value"><textarea class="sm" id="f_legales" placeholder="Ej: Incluir disclaimer legal, número de atención, textos de ley..."></textarea></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACTO -->
+    <div class="approval-section">
+      <div class="appr-block">
+        <div class="appr-title">Datos de contacto del solicitante</div>
+        <div class="appr-row">
+          <span class="appr-label">Nombre <span class="req">*</span></span>
+          <input class="ab-input" type="text" id="f_cli_nombre" placeholder="Nombre completo" oninput="updateProgress()">
+        </div>
+        <div class="appr-row">
+          <span class="appr-label">Cargo</span>
+          <input class="ab-input" type="text" id="f_cli_cargo" placeholder="Tu cargo">
+        </div>
+        <div class="appr-row">
+          <span class="appr-label">Email <span class="req">*</span></span>
+          <input class="ab-input" type="email" id="f_cli_email" placeholder="email@empresa.com" oninput="updateProgress()">
+        </div>
+      </div>
+      <div class="appr-block">
+        <div class="appr-title">Control MediaFox</div>
+        <div class="appr-row"><span class="appr-label">KAM asignado</span><span class="appr-pending">Por asignar</span></div>
+        <div class="appr-row"><span class="appr-label">Diseñador</span><span class="appr-pending">Por asignar</span></div>
+        <div class="appr-row"><span class="appr-label">Fecha confirmada</span><span class="appr-pending">En 24 hrs hábiles</span></div>
+        <div class="appr-row"><span class="appr-label">Estado</span><span class="sb sb-pend">Pendiente</span></div>
+      </div>
+    </div>
+  </form>
+
+  <div class="send-block no-print">
+    <button class="btn btn-o btn-send" onclick="submitBrief()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>
+      Enviar Brief a MediaFox
+    </button>
+    <p class="send-hint">Recibirás confirmación por email con tu código de seguimiento</p>
+  </div>
+
+  <div class="brief-footer"><span>MEDIAFOX</span> — Where Media Meets Impact · Cali, Colombia · 2026</div>
+</div>
+
+<!-- LOADING -->
+<div class="overlay" id="loadingModal">
+  <div class="modal">
+    <div class="spinner"></div>
+    <h3>Enviando <span>brief</span>...</h3>
+    <p>Guardando en el sistema y notificando al equipo.</p>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="overlay" id="successModal">
+  <div class="modal">
+    <div class="check-circle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h3>Brief <span>enviado</span> con éxito</h3>
+    <p>Tu solicitud ingresó al sistema de tráfico MediaFox. Recibirás un correo de confirmación y te confirmaremos fecha de entrega y equipo asignado en las próximas 24 horas hábiles.</p>
+    <div class="code-box">
+      <div class="code-label">CÓDIGO DE SEGUIMIENTO</div>
+      <div class="code" id="modalCode"></div>
+    </div>
+    <p class="code-hint">Guarda este código para consultar el estado de tu solicitud por WhatsApp al <strong>+57 314 682 9404</strong></p>
+    <button class="btn btn-o" onclick="location.reload()">Crear nuevo brief</button>
+  </div>
+</div>
+
+<script>
+// ── MEDIAFOX BRIEF CREATIVO — app.js ──
+const SB_URL = 'https://yayrtwkdvgbiukfecmxn.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlheXJ0d2tkdmdiaXVrZmVjbXhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYwNDY1MDQsImV4cCI6MjA5MTYyMjUwNH0.zreMvqhMtALMtf48sQa5X5kpfgMn05qliAIUoRtNJM0';
+
+// ── BRIEF CODE ──
+const now = new Date();
+const bc = `MF-${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}-${String(Math.floor(Math.random()*9000)+1000)}`;
+document.getElementById('briefIdDisplay').textContent = bc;
+document.getElementById('f_fecha').value = now.toISOString().split('T')[0];
+
+// ── SECTIONS ──
+function toggleSection(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+function toggleAll(open) {
+  document.querySelectorAll('.section').forEach(s => {
+    open ? s.classList.add('open') : s.classList.remove('open');
+  });
+}
+
+// ── TONES ──
+function toggleTone(el) { el.classList.toggle('sel'); }
+function addCustomTone() {
+  const input = document.getElementById('customTone');
+  const val = input.value.trim();
+  if (!val) return;
+  const pill = document.createElement('div');
+  pill.className = 'tone sel';
+  pill.textContent = val;
+  pill.onclick = function() { this.classList.toggle('sel'); };
+  document.getElementById('toneGrid').appendChild(pill);
+  input.value = '';
+}
+function getTones() {
+  return [...document.querySelectorAll('.tone.sel')].map(p => p.textContent);
+}
+
+// ── ENTREGABLES ──
+function addEntregable() {
+  const input = document.getElementById('newEntregable');
+  const val = input.value.trim();
+  if (!val) return;
+  const tag = document.createElement('span');
+  tag.className = 'tag';
+  tag.innerHTML = val + '<span class="tx" onclick="this.parentElement.remove()">&times;</span>';
+  document.getElementById('entregablesList').appendChild(tag);
+  input.value = '';
+}
+function getEntregables() {
+  return [...document.querySelectorAll('#entregablesList .tag')]
+    .map(t => t.textContent.replace('×', '').trim());
+}
+
+// ── URGENCY ──
+let urgVal = 'media';
+function selectUrgency(el) {
+  document.querySelectorAll('.urg-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  urgVal = el.dataset.val;
+}
+
+// ── ASSET TABS ──
+function switchAssetTab(tab, el) {
+  document.querySelectorAll('.at').forEach(a => a.classList.remove('act'));
+  document.querySelectorAll('.assets-panel').forEach(p => p.classList.remove('act'));
+  el.classList.add('act');
+  document.getElementById('panel-' + tab).classList.add('act');
+}
+
+// ── FILE HANDLING ──
+let attachedFiles = [];
+function handleFiles(files) {
+  [...files].forEach(f => {
+    if (f.size > 20 * 1024 * 1024) { alert(`${f.name} supera 20MB`); return; }
+    attachedFiles.push(f);
+    renderFileList();
+  });
+}
+function renderFileList() {
+  const el = document.getElementById('fileList');
+  el.innerHTML = attachedFiles.map((f, i) => `
+    <div class="file-item">
+      <span class="fi-icon">${f.type.includes('image') ? '🖼️' : f.type.includes('video') ? '🎬' : f.type.includes('pdf') ? '📄' : '📎'}</span>
+      <span class="fi-name">${f.name}</span>
+      <span class="fi-size">${(f.size / 1024 / 1024).toFixed(1)} MB</span>
+      <span class="fi-rm" onclick="removeFile(${i})">×</span>
+    </div>`).join('');
+}
+function removeFile(i) { attachedFiles.splice(i, 1); renderFileList(); }
+function handleDragOver(e) {
+  e.preventDefault();
+  document.getElementById('dropZone').classList.add('over');
+}
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('dropZone').classList.remove('over');
+  handleFiles(e.dataTransfer.files);
+}
+
+// ── PROGRESS ──
+const requiredFields = ['f_cliente', 'f_producto_campana', 'f_solicitud', 'f_fecha_entrega', 'f_cli_nombre', 'f_cli_email'];
+function updateProgress() {
+  const filled = requiredFields.filter(id => {
+    const el = document.getElementById(id);
+    return el && el.value.trim() !== '';
+  }).length;
+  const pct = Math.round(filled / requiredFields.length * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = pct + '% completado';
+  // Section checks
+  const chkMap = { f_cliente: 'chk1', f_producto_campana: 'chk1', f_obj_negocio: 'chk2', f_solicitud: 'chk6', f_fecha_entrega: 'chk9' };
+  Object.entries(chkMap).forEach(([fieldId, chkId]) => {
+    const el = document.getElementById(fieldId);
+    const chk = document.getElementById(chkId);
+    if (el && chk) { el.value.trim() ? chk.classList.add('done') : chk.classList.remove('done'); }
+  });
+}
+
+// ── SUBMIT ──
+async function submitBrief() {
+  const vals = {
+    cliente: document.getElementById('f_cliente').value.trim(),
+    producto_campana: document.getElementById('f_producto_campana').value.trim(),
+    solicitud: document.getElementById('f_solicitud').value.trim(),
+    fecha_entrega: document.getElementById('f_fecha_entrega').value,
+    nombre: document.getElementById('f_cli_nombre').value.trim(),
+    email: document.getElementById('f_cli_email').value.trim()
+  };
+
+  const missing = Object.entries(vals).filter(([, v]) => !v).map(([k]) => k);
+  if (missing.length) {
+    alert('Por favor completa los campos obligatorios marcados con *');
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(vals.email)) {
+    alert('Por favor ingresa un email válido');
+    return;
+  }
+
+  document.getElementById('loadingModal').classList.add('show');
+
+  const data = {
+    brief_code: bc,
+    fecha: document.getElementById('f_fecha').value || null,
+    cliente: vals.cliente,
+    producto_campana: vals.producto_campana,
+    unidad_mediafox: document.getElementById('f_unidad').value || null,
+    tipologia: document.getElementById('f_tipologia').value || null,
+    objetivo_negocio: document.getElementById('f_obj_negocio').value.trim() || null,
+    objetivo_campana: document.getElementById('f_obj_campana').value.trim() || null,
+    producto: document.getElementById('f_producto').value.trim() || null,
+    plataforma_sombrilla: document.getElementById('f_plataforma').value.trim() || null,
+    beneficios: document.getElementById('f_beneficios').value.trim() || null,
+    objetivo_comunicacion: document.getElementById('f_obj_comunicacion').value.trim() || null,
+    antecedentes: document.getElementById('f_antecedentes').value.trim() || null,
+    solicitud_puntual: vals.solicitud,
+    mensaje_unico: document.getElementById('f_mensaje').value.trim() || null,
+    tono: getTones(),
+    grupo_objetivo: document.getElementById('f_audiencia').value.trim() || null,
+    datos_comportamiento: document.getElementById('f_datos').value.trim() || null,
+    objetivos_marketing: document.getElementById('f_obj_mkt').value.trim() || null,
+    fecha_entrega_requerida: vals.fecha_entrega || null,
+    urgencia: urgVal,
+    fechas_clave: document.getElementById('f_fechas').value.trim() || null,
+    puntos_contacto: document.getElementById('f_puntos').value.trim() || null,
+    alcance_btl: document.getElementById('f_btl').value || null,
+    presupuesto: document.getElementById('f_presupuesto').value.trim() || null,
+    presupuesto_incluye: document.getElementById('f_pres_incluye').value || null,
+    entregables: getEntregables(),
+    activos_digitales: attachedFiles.map(f => f.name).join(', ') || null,
+    gdrive_link: document.getElementById('f_gdrive').value.trim() || null,
+    lineamientos_legales: document.getElementById('f_legales').value.trim() || null,
+    cliente_nombre_aprobacion: vals.nombre,
+    cliente_cargo: document.getElementById('f_cli_cargo').value.trim() || null,
+    cliente_email: vals.email,
+    status: 'recibido'
+  };
+
+  try {
+    // 1. Save to Supabase
+    const r = await fetch(`${SB_URL}/rest/v1/briefs`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SB_KEY,
+        'Authorization': 'Bearer ' + SB_KEY,
+        'Prefer': 'return=representation'
+      },
+      body: JSON.stringify(data)
+    });
+    if (!r.ok) throw new Error('Error guardando: ' + (await r.text()));
+
+    // 2. Send emails (non-blocking)
+    fetch(`${SB_URL}/functions/v1/send-brief-emails`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    }).catch(e => console.warn('Email:', e));
+
+    // 3. Show success
+    document.getElementById('loadingModal').classList.remove('show');
+    document.getElementById('modalCode').textContent = bc;
+    document.getElementById('successModal').classList.add('show');
+
+  } catch (err) {
+    document.getElementById('loadingModal').classList.remove('show');
+    alert('Error al enviar. Intenta de nuevo.\n\n' + err.message);
+  }
+}
+
+</script>
+</body>
+</html>
